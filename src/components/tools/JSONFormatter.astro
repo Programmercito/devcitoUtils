@@ -25,6 +25,12 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" /></svg>
                 Minificar
             </button>
+            <button id="sort-asc-btn" class="tool-btn tool-btn-secondary">
+                Ordenar claves A-Z
+            </button>
+            <button id="sort-desc-btn" class="tool-btn tool-btn-secondary">
+                Ordenar claves Z-A
+            </button>
             <button id="stringify-btn" class="tool-btn tool-btn-info">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
                 Stringificar
@@ -46,9 +52,13 @@
 </div>
 
 <script>
+    import { sortJSONKeys } from '../../utils/json-sort.mjs';
+
     const input = document.getElementById('json-input') as HTMLTextAreaElement;
     const formatBtn = document.getElementById('format-btn');
     const minifyBtn = document.getElementById('minify-btn');
+    const sortAscBtn = document.getElementById('sort-asc-btn');
+    const sortDescBtn = document.getElementById('sort-desc-btn');
     const stringifyBtn = document.getElementById('stringify-btn');
     const unstringifyBtn = document.getElementById('unstringify-btn');
     const exampleBtn = document.getElementById('example-btn');
@@ -82,15 +92,19 @@
     const actionMessages: Record<string, string> = {
         format: '✓ JSON formateado.',
         minify: '✓ JSON minificado.',
+        sortAsc: '✓ Claves ordenadas de A a Z.',
+        sortDesc: '✓ Claves ordenadas de Z a A.',
         stringify: '✓ JSON stringificado.',
         unstringify: '✓ JSON desstringificado.'
     };
 
-    function handleJSON(action: 'format' | 'minify' | 'stringify' | 'unstringify') {
+    function handleJSON(action: 'format' | 'minify' | 'sortAsc' | 'sortDesc' | 'stringify' | 'unstringify') {
         const text = input.value.trim();
         if (!text) { showStatus('El área de texto está vacía.', 'error'); return; }
         try {
-            if (action === 'stringify') {
+            if (action === 'sortAsc' || action === 'sortDesc') {
+                input.value = sortJSONKeys(text, action === 'sortAsc' ? 'asc' : 'desc');
+            } else if (action === 'stringify') {
                 const jsonObject = JSON.parse(text);
                 input.value = JSON.stringify(JSON.stringify(jsonObject));
             } else if (action === 'unstringify') {
@@ -115,6 +129,8 @@
 
     formatBtn?.addEventListener('click', () => handleJSON('format'));
     minifyBtn?.addEventListener('click', () => handleJSON('minify'));
+    sortAscBtn?.addEventListener('click', () => handleJSON('sortAsc'));
+    sortDescBtn?.addEventListener('click', () => handleJSON('sortDesc'));
     stringifyBtn?.addEventListener('click', () => handleJSON('stringify'));
     unstringifyBtn?.addEventListener('click', () => handleJSON('unstringify'));
 
