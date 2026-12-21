@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { pageTranslations } from '../../i18n/translations';
+
+const tools = Object.entries(pageTranslations.es).map(([slug, page]) => ({
+  title: page.title,
+  description: page.description,
+  titleEn: pageTranslations.en[slug].title,
+  descriptionEn: pageTranslations.en[slug].description,
+  href: `/es/tools/${slug}`,
+}));
+---
+
+<Layout
+  lang="es"
+  title="Herramientas para Desarrolladores Online | Devcito Utils"
+  description="Herramientas gratuitas para desarrolladores: formateá JSON y SQL, generá UUID y hashes, convertí Base64 y más."
+  keywords="herramientas para desarrolladores, utilidades online, base64, json, sql, uuid, hash, hmac, markdown"
+>
+  <main id="main-content" class="relative min-h-screen">
+    <section class="relative min-h-[70svh] flex flex-col items-center justify-center py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="hero-title text-5xl sm:text-7xl md:text-8xl font-black mb-6 tracking-tighter">DevcitoUtils</h1>
+        <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-400 leading-relaxed">
+          Herramientas gratuitas para desarrolladores: formateadores, conversores y generadores rápidos y privados.
+        </p>
+      </div>
+    </section>
+    <section id="tools" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl md:text-5xl font-black text-white mb-12">Catálogo de herramientas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {tools.map((tool) => (
+            <ToolCard {...tool} />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

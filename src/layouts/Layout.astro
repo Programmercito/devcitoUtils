@@ -3,53 +3,73 @@ import Header from '../components/Header.astro';
 import { canonicalUrl as getCanonicalUrl } from '../utils/seo.mjs';
 import { pageTranslations } from '../i18n/translations';
 import { fullEnglishToolContent, fullEnglishToolContentBlocks } from '../i18n/tool-content-en';
+import type { SupportedLanguage } from '../i18n/translations';
 import "../styles/global.css";
 
 export interface Props {
 	title: string;
     description: string;
     keywords?: string;
+    lang?: SupportedLanguage;
 }
 
 const { 
     title = 'Devcito Utils | Herramientas para Desarrolladores', 
     description = 'Una colección de herramientas online gratuitas para desarrolladores.',
-    keywords
+    keywords,
+    lang
 } = Astro.props;
 
 if (!Astro.site) throw new Error('Astro site is required for SEO metadata.');
 const canonicalUrl = getCanonicalUrl(Astro.site, Astro.url.pathname);
-const spanishUrl = `${canonicalUrl}?lang=es`;
 const homeUrl = getCanonicalUrl(Astro.site, '/');
 const image = new URL('/social-card.png', Astro.site).href;
-const isToolPage = Astro.url.pathname.startsWith('/tools/');
+const isSpanishRoute = Astro.url.pathname.startsWith('/es/tools/');
+const isToolPage = Astro.url.pathname.startsWith('/tools/') || isSpanishRoute;
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
-const englishPage = isToolPage && slug ? pageTranslations.en[slug] : undefined;
-const initialTitle = englishPage
-  ? `${englishPage.title} | Devcito Utils`
+const locale: SupportedLanguage = lang ?? (isSpanishRoute ? 'es' : 'en');
+const localizedPage = isToolPage && slug ? pageTranslations[locale][slug] : undefined;
+const initialTitle = localizedPage
+  ? `${localizedPage.title} | Devcito Utils`
   : isToolPage
     ? title
-    : 'Developer Tools Online | Devcito Utils';
-const initialDescription = englishPage?.description ?? (
-  isToolPage ? description : 'Free developer tools: format JSON and SQL, generate UUIDs and hashes, convert Base64, and more. Fast and private in your browser.'
+    : locale === 'es'
+      ? 'Herramientas para Desarrolladores Online | Devcito Utils'
+      : 'Developer Tools Online | Devcito Utils';
+const initialDescription = localizedPage?.description ?? (
+  isToolPage
+    ? description
+    : locale === 'es'
+      ? 'Herramientas gratuitas para desarrolladores: formateá JSON y SQL, generá UUID y hashes, convertí Base64 y más.'
+      : 'Free developer tools: format JSON and SQL, generate UUIDs and hashes, convert Base64, and more.'
 );
 const pageName = initialTitle.replace(/\s*\|\s*Devcito Utils$/, '');
 const englishExplanationBlocks = isToolPage && slug
+  && locale === 'en'
   ? (fullEnglishToolContentBlocks[slug]
       ?? (fullEnglishToolContent[slug] ? [fullEnglishToolContent[slug]] : []))
   : [];
+const englishCanonical = isSpanishRoute
+  ? getCanonicalUrl(Astro.site, `/tools/${slug}/`)
+  : canonicalUrl;
+const spanishCanonical = isToolPage
+  ? getCanonicalUrl(Astro.site, `/es/tools/${slug}/`)
+  : getCanonicalUrl(Astro.site, '/es/');
 const seoKeywords = keywords ?? [
   pageName,
-  'online developer tools',
-  'developer utilities',
-  'free and private tools',
+  ...(locale === 'es'
+    ? ['herramientas online para desarrolladores', 'utilidades de desarrollo', 'herramientas gratuitas y privadas']
+    : ['online developer tools', 'developer utilities', 'free and private tools']),
 ].join(', ');
+const localizedHome = locale === 'es'
+  ? getCanonicalUrl(Astro.site, '/es/')
+  : homeUrl;
 const breadcrumbItems = [
   {
     "@type": "ListItem",
     position: 1,
-    name: "Home",
-    item: homeUrl,
+    name: locale === 'es' ? 'Inicio' : 'Home',
+    item: localizedHome,
   },
 ];
 
@@ -68,8 +88,10 @@ const graph = [
     "@id": `${homeUrl}#website`,
     name: "Devcito Utils",
     url: homeUrl,
-    description: "Free, fast, and private online developer tools.",
-    inLanguage: "en",
+    description: locale === 'es'
+      ? "Herramientas online gratuitas, rápidas y privadas para desarrolladores."
+      : "Free, fast, and private online developer tools.",
+    inLanguage: locale,
     publisher: { "@id": `${homeUrl}#organization` },
   },
   {
@@ -85,7 +107,7 @@ const graph = [
     name: initialTitle,
      description: initialDescription,
      url: canonicalUrl,
-     inLanguage: ["es", "en"],
+     inLanguage: locale,
      isPartOf: { "@id": `${homeUrl}#website` },
      ...(isToolPage ? { mainEntity: { "@id": `${canonicalUrl}#application` } } : {}),
      ...(isToolPage ? { breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` } } : {}),
@@ -119,7 +141,7 @@ const jsonLd = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 
-<html lang="en" data-language="en">
+<html lang={locale} data-language={locale}>
 	<head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WG7WJG9NE3"></script>
@@ -149,17 +171,12 @@ const jsonLd = JSON.stringify({
         </script>
         <script is:inline>
           try {
-            const requestedLanguage = new URLSearchParams(location.search).get('lang');
-            const savedLanguage = localStorage.getItem('devcito-language');
-            const language = requestedLanguage === 'en' || requestedLanguage === 'es'
-              ? requestedLanguage
-              : savedLanguage === 'en' || savedLanguage === 'es'
-                ? savedLanguage
-                : 'en';
+            const routeLanguage = location.pathname.startsWith('/es/') ? 'es' : 'en';
+            const language = routeLanguage;
             document.documentElement.lang = language;
             document.documentElement.dataset.language = language;
           } catch (error) {
-            document.documentElement.lang = 'en';
+            document.documentElement.lang = location.pathname.startsWith('/es/') ? 'es' : 'en';
           }
         </script>
         <meta name="robots" content="index, follow" />
@@ -169,11 +186,21 @@ const jsonLd = JSON.stringify({
         <meta name="keywords" content={seoKeywords} />
         <meta name="author" content="Devcito Utils" />
         <meta name="theme-color" content="#030712" />
-        <meta name="content-language" content="en" />
+        <meta name="content-language" content={locale} />
         <link rel="canonical" href={canonicalUrl} />
-        <link rel="alternate" href={spanishUrl} hrefLang="es" />
-        <link rel="alternate" href={canonicalUrl} hrefLang="en" />
-        <link rel="alternate" href={canonicalUrl} hrefLang="x-default" />
+        {isToolPage ? (
+          <>
+            <link rel="alternate" href={spanishCanonical} hrefLang="es" />
+            <link rel="alternate" href={englishCanonical} hrefLang="en" />
+            <link rel="alternate" href={englishCanonical} hrefLang="x-default" />
+          </>
+        ) : (
+          <>
+            <link rel="alternate" href={`${homeUrl}es/`} hrefLang="es" />
+            <link rel="alternate" href={homeUrl} hrefLang="en" />
+            <link rel="alternate" href={homeUrl} hrefLang="x-default" />
+          </>
+        )}
 
         <!-- Favicon -->
 		<link rel="icon" href="/settings.ico" type="image/x-icon" />
@@ -181,8 +208,8 @@ const jsonLd = JSON.stringify({
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Devcito Utils" />
-        <meta property="og:locale" content="es_ES" />
-        <meta property="og:locale:alternate" content="en_US" />
+        <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+        <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_ES'} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={initialTitle} />
         <meta property="og:description" content={initialDescription} />
@@ -191,7 +218,7 @@ const jsonLd = JSON.stringify({
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Devcito Utils - Herramientas online para desarrolladores" />
+        <meta property="og:image:alt" content={locale === 'es' ? 'Devcito Utils - Herramientas online para desarrolladores' : 'Devcito Utils - Online developer tools'} />
 
         <!-- Twitter -->
         <meta name="twitter:card" content="summary_large_image" />
@@ -204,7 +231,7 @@ const jsonLd = JSON.stringify({
         <meta property="twitter:description" content={initialDescription} />
         <meta name="twitter:image" content={image} />
         <meta property="twitter:image" content={image} />
-        <meta name="twitter:image:alt" content="Devcito Utils - Herramientas online para desarrolladores" />
+        <meta name="twitter:image:alt" content={locale === 'es' ? 'Devcito Utils - Herramientas online para desarrolladores' : 'Devcito Utils - Online developer tools'} />
 
         <script type="application/ld+json" set:html={jsonLd} />
 
@@ -216,12 +243,12 @@ const jsonLd = JSON.stringify({
         </style>
 	</head>
 	<body>
-        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <a class="skip-link" href="#main-content">{locale === 'es' ? 'Saltar al contenido principal' : 'Skip to main content'}</a>
         <div class="bg-mesh" aria-hidden="true"></div>
         <Header currentPath={Astro.url.pathname} />
         <div class="h-20"></div>
         {isToolPage && (
-          <nav aria-label="Ruta de navegación" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-sm text-gray-400">
+          <nav aria-label={locale === 'es' ? 'Ruta de navegación' : 'Breadcrumb'} class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-sm text-gray-400">
             <ol class="flex flex-wrap items-center gap-2">
                <li><a href="/" data-i18n="breadcrumb.home" class="hover:text-white focus-visible:outline-2 focus-visible:outline-blue-400">Home</a></li>
               <li aria-hidden="true">/</li>

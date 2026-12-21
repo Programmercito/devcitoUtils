@@ -5,7 +5,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/"/>
   </url>
   <url>
@@ -13,7 +13,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/ai-rewriter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/ai-rewriter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/ai-rewriter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/ai-rewriter/"/>
   </url>
   <url>
@@ -21,7 +21,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/base64/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/base64/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/base64/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/base64/"/>
   </url>
   <url>
@@ -29,7 +29,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/bytes-converter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/bytes-converter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/bytes-converter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/bytes-converter/"/>
   </url>
   <url>
@@ -37,7 +37,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/color-converter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/color-converter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/color-converter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/color-converter/"/>
   </url>
   <url>
@@ -45,7 +45,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/gitignore-generator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/gitignore-generator/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/gitignore-generator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/gitignore-generator/"/>
   </url>
   <url>
@@ -53,7 +53,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/hash-generator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/hash-generator/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/hash-generator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/hash-generator/"/>
   </url>
   <url>
@@ -61,7 +61,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/hmac-verifier/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/hmac-verifier/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/hmac-verifier/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/hmac-verifier/"/>
   </url>
   <url>
@@ -69,7 +69,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/json-formatter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/json-formatter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/json-formatter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/json-formatter/"/>
   </url>
   <url>
@@ -77,7 +77,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/json-to-typescript/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/json-to-typescript/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/json-to-typescript/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/json-to-typescript/"/>
   </url>
   <url>
@@ -85,7 +85,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/jwt-decoder/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/jwt-decoder/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/jwt-decoder/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/jwt-decoder/"/>
   </url>
   <url>
@@ -93,7 +93,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/markdown-previewer/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/markdown-previewer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/markdown-previewer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/markdown-previewer/"/>
   </url>
   <url>
@@ -101,7 +101,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/sql-formatter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/sql-formatter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/sql-formatter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/sql-formatter/"/>
   </url>
   <url>
@@ -109,7 +109,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/ssh-keygen/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/ssh-keygen/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/ssh-keygen/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/ssh-keygen/"/>
   </url>
   <url>
@@ -117,7 +117,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/text-counter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/text-counter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/text-counter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/text-counter/"/>
   </url>
   <url>
@@ -125,7 +125,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/text-sanitizer/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/text-sanitizer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/text-sanitizer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/text-sanitizer/"/>
   </url>
   <url>
@@ -133,7 +133,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/text-transformer/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/text-transformer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/text-transformer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/text-transformer/"/>
   </url>
   <url>
@@ -141,7 +141,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/timestamp-converter/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/timestamp-converter/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/timestamp-converter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/timestamp-converter/"/>
   </url>
   <url>
@@ -149,7 +149,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/url-encoder/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/url-encoder/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/url-encoder/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/url-encoder/"/>
   </url>
   <url>
@@ -157,7 +157,167 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/uuid-generator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/tools/uuid-generator/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/uuid-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/uuid-generator/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/ai-rewriter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/ai-rewriter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/ai-rewriter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/ai-rewriter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/base64/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/base64/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/base64/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/base64/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/bytes-converter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/bytes-converter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/bytes-converter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/bytes-converter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/color-converter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/color-converter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/color-converter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/color-converter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/gitignore-generator/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/gitignore-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/gitignore-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/gitignore-generator/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/hash-generator/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/hash-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/hash-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/hash-generator/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/hmac-verifier/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/hmac-verifier/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/hmac-verifier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/hmac-verifier/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/json-formatter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/json-formatter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/json-formatter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/json-formatter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/json-to-typescript/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/json-to-typescript/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/json-to-typescript/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/json-to-typescript/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/jwt-decoder/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/jwt-decoder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/jwt-decoder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/jwt-decoder/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/markdown-previewer/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/markdown-previewer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/markdown-previewer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/markdown-previewer/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/sql-formatter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/sql-formatter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/sql-formatter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/sql-formatter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/ssh-keygen/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/ssh-keygen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/ssh-keygen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/ssh-keygen/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/text-counter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/text-counter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/text-counter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/text-counter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/text-sanitizer/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/text-sanitizer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/text-sanitizer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/text-sanitizer/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/text-transformer/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/text-transformer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/text-transformer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/text-transformer/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/timestamp-converter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/timestamp-converter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/timestamp-converter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/timestamp-converter/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/url-encoder/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/url-encoder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/url-encoder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/url-encoder/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/tools/uuid-generator/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/tools/uuid-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/tools/uuid-generator/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/tools/uuid-generator/"/>
   </url>
 </urlset>

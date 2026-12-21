@@ -103,6 +103,7 @@ const navLinks = [
     const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
     function getLanguage(): SupportedLanguage {
         try {
+            if (window.location.pathname.startsWith('/es/')) return 'es';
             const requested = new URLSearchParams(window.location.search).get('lang');
             if (requested === 'es' || requested === 'en') return requested;
             const saved = localStorage.getItem('devcito-language');
@@ -218,12 +219,21 @@ const navLinks = [
     document.addEventListener('astro:page-load', refreshLanguage);
     languageToggle?.addEventListener('click', () => {
         const language: SupportedLanguage = document.documentElement.dataset.language === 'en' ? 'es' : 'en';
-        updateLanguage(language);
         try {
             localStorage.setItem('devcito-language', language);
         } catch (error) {
             console.warn('No se pudo guardar la preferencia de idioma.', error);
         }
+        const pathname = window.location.pathname;
+        if (language === 'es' && pathname.startsWith('/tools/')) {
+            window.location.assign(pathname.replace('/tools/', '/es/tools/'));
+            return;
+        }
+        if (language === 'en' && pathname.startsWith('/es/tools/')) {
+            window.location.assign(pathname.replace('/es/tools/', '/tools/'));
+            return;
+        }
+        updateLanguage(language);
     });
 
     function updateTheme(theme: 'light' | 'dark') {

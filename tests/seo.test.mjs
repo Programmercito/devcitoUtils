@@ -46,9 +46,19 @@ test('sitemap, robots and deployment files cover the generated pages', () => {
     .filter((name) => name.endsWith('.astro'))
     .map((name) => name.slice(0, -'.astro'.length))
     .sort();
-  const urls = [site.href, ...slugs.map((slug) => new URL(`tools/${slug}/`, site).href)];
+  const urls = [
+    site.href,
+    ...slugs.map((slug) => new URL(`tools/${slug}/`, site).href),
+  ];
+  const expectedSpanishUrls = [
+    new URL('es/', site).href,
+    ...slugs.map((slug) => new URL(`es/tools/${slug}/`, site).href),
+  ];
   const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), urls);
+  assert.deepEqual(
+    [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
+    [...urls, ...expectedSpanishUrls],
+  );
   assert.match(sitemap, /<urlset[^>]*xmlns:xhtml=/);
   assert.match(sitemap, /hreflang="es"/);
   assert.match(sitemap, /hreflang="en"/);
@@ -67,7 +77,7 @@ test('every page emits consistent metadata and valid structured data', () => {
   const slugs = readdirSync(resolve('src', 'pages', 'tools'))
     .filter((name) => name.endsWith('.astro'))
     .map((name) => name.slice(0, -'.astro'.length));
-  const pages = ['', ...slugs.map((slug) => `tools/${slug}/`)];
+  const pages = ['', 'es/', ...slugs.map((slug) => `tools/${slug}/`), ...slugs.map((slug) => `es/tools/${slug}/`)];
   const titles = new Set();
   const descriptions = new Set();
 
@@ -79,7 +89,7 @@ test('every page emits consistent metadata and valid structured data', () => {
     assert.ok(title, `Missing title: ${page}`);
     assert.ok(description, `Missing description: ${page}`);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `Expected one H1: ${page}`);
-    assert.match(html, /<html lang="en"/, page);
+    assert.match(html, page.startsWith('es/') ? /<html lang="es"/ : /<html lang="en"/, page);
     assert.match(html, /<meta name="robots" content="index, follow">/, page);
     titles.add(title);
     descriptions.add(description);
@@ -95,14 +105,17 @@ test('every page emits consistent metadata and valid structured data', () => {
     const graph = JSON.parse(json)['@graph'];
     assert.ok(graph.some((item) => item['@type'] === 'WebSite' && item.url === site.href), page);
     assert.ok(graph.some((item) => item['@type'] === 'WebPage' && item.url === url), page);
-    if (page) {
+    if (page.startsWith('tools/') || page.startsWith('es/tools/')) {
       assert.ok(graph.some((item) => item['@type'] === 'WebApplication' && item.url === url), page);
       assert.ok(graph.some((item) => item['@type'] === 'BreadcrumbList' && item.itemListElement[1].item === url), page);
-      assert.match(html, /aria-label="Ruta de navegación"/);
+      assert.match(html, page.startsWith('es/') ? /aria-label="Ruta de navegación"/ : /aria-label="Breadcrumb"/);
     } else {
-      for (const slug of slugs) assert.ok(html.includes(`href="/tools/${slug}/"`), slug);
-      for (const url of ['https://themes.devcito.org', 'https://switch.devcito.org']) {
-        assert.match(html, new RegExp(`<a href="${url.replaceAll('.', '\\.')}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"`));
+      const prefix = page === 'es/' ? '/es/tools/' : '/tools/';
+      for (const slug of slugs) assert.ok(html.includes(`href="${prefix}${slug}/"`), `${page}: missing ${prefix}${slug}/`);
+      if (page === '') {
+        for (const url of ['https://themes.devcito.org', 'https://switch.devcito.org']) {
+          assert.match(html, new RegExp(`<a href="${url.replaceAll('.', '\\.')}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"`));
+        }
       }
     }
   }
