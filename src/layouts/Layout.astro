@@ -12,7 +12,7 @@ export interface Props {
 const { 
     title = 'Devcito Utils | Herramientas para Desarrolladores', 
     description = 'Una colección de herramientas online gratuitas para desarrolladores.',
-    keywords = 'herramientas desarrolladores, utilidades online, base64, json, jwt, uuid, gitignore, desarrollo web'
+    keywords
 } = Astro.props;
 
 if (!Astro.site) throw new Error('Astro site is required for SEO metadata.');
@@ -20,6 +20,12 @@ const canonicalUrl = getCanonicalUrl(Astro.site, Astro.url.pathname);
 const homeUrl = getCanonicalUrl(Astro.site, '/');
 const image = new URL('/social-card.png', Astro.site).href;
 const pageName = title.replace(/\s*\|\s*Devcito Utils$/, '');
+const seoKeywords = keywords ?? [
+  pageName,
+  'herramientas online para desarrolladores',
+  'utilidades de desarrollo web',
+  'herramientas gratuitas y privadas',
+].join(', ');
 const isToolPage = Astro.url.pathname.startsWith('/tools/');
 const breadcrumbItems = [
   {
@@ -45,17 +51,27 @@ const graph = [
     "@id": `${homeUrl}#website`,
     name: "Devcito Utils",
     url: homeUrl,
+    description: "Herramientas online gratuitas, rápidas y privadas para desarrolladores.",
     inLanguage: "es",
+    publisher: { "@id": `${homeUrl}#organization` },
+  },
+  {
+    "@type": "Organization",
+    "@id": `${homeUrl}#organization`,
+    name: "Devcito Utils",
+    url: homeUrl,
+    logo: image,
   },
   {
     "@type": "WebPage",
     "@id": `${canonicalUrl}#webpage`,
     name: title,
-    description,
-    url: canonicalUrl,
-    inLanguage: "es",
-    isPartOf: { "@id": `${homeUrl}#website` },
-    ...(isToolPage ? { breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` } } : {}),
+     description,
+     url: canonicalUrl,
+     inLanguage: "es",
+     isPartOf: { "@id": `${homeUrl}#website` },
+     ...(isToolPage ? { mainEntity: { "@id": `${canonicalUrl}#application` } } : {}),
+     ...(isToolPage ? { breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` } } : {}),
   },
   ...(isToolPage ? [
     {
@@ -65,12 +81,16 @@ const graph = [
     },
     {
       "@type": "WebApplication",
+      "@id": `${canonicalUrl}#application`,
       name: pageName,
       description,
       url: canonicalUrl,
       applicationCategory: "DeveloperApplication",
+      applicationSubCategory: "Developer utility",
       operatingSystem: "Web browser",
+      browserRequirements: "Requires JavaScript",
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      featureList: description,
     },
   ] : []),
 ];
@@ -110,9 +130,10 @@ const jsonLd = JSON.stringify({
           }
         </script>
         <meta name="robots" content="index, follow" />
+        <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 		<title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content={keywords} />
+        <meta name="keywords" content={seoKeywords} />
         <meta name="author" content="Devcito Utils" />
         <meta name="theme-color" content="#030712" />
         <link rel="canonical" href={canonicalUrl} />

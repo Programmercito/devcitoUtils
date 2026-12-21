@@ -5,7 +5,7 @@
 <div class="max-w-5xl mx-auto">
     <div class="tool-panel space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Picker + swatch -->
+            <!-- Picker -->
             <div class="space-y-4">
                 <div class="space-y-2">
                     <label for="color-picker" class="tool-label">Selector de color</label>
@@ -18,14 +18,6 @@
                     />
                 </div>
 
-                <div class="space-y-2">
-                    <span class="tool-label">Vista previa</span>
-                    <div
-                        id="color-swatch"
-                        class="w-full h-24 rounded-xl border border-white/10 shadow-lg transition-colors duration-200"
-                        aria-label="Vista previa del color actual"
-                    ></div>
-                </div>
             </div>
 
             <!-- Controls -->
@@ -82,7 +74,6 @@
     type ColorFormat = 'hex' | 'rgb' | 'hsl' | 'hsv' | 'cmyk';
 
     const picker    = document.getElementById('color-picker')    as HTMLInputElement;
-    const swatch    = document.getElementById('color-swatch')    as HTMLDivElement;
     const formatSel = document.getElementById('color-format')    as HTMLSelectElement;
     const input     = document.getElementById('color-input')     as HTMLInputElement;
     const copyBtn   = document.getElementById('color-copy')      as HTMLButtonElement;
@@ -343,15 +334,13 @@
         errText.textContent = '';
     }
 
-    function updateSwatch() {
-        const css = `rgba(${current.r}, ${current.g}, ${current.b}, ${current.a})`;
-        swatch.style.backgroundColor = css;
+    function updatePicker() {
         picker.value = rgbToHex({ ...current, a: 1 });
     }
 
     function applyColor(color: RGBA) {
         current = color;
-        updateSwatch();
+        updatePicker();
     }
 
     function refreshInput() {
