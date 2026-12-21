@@ -123,6 +123,6 @@ El sitemap y los datos estructurados ayudan a descubrir e interpretar las págin
 ## 👨‍💻 Contribuir y Comunidad
 
 ¿Quieres sugerir una nueva herramienta o reportar un error? ¡Toda contribución es bienvenida!
-Visítanos en **[Devcito](https://devcito.org)** o revisa nuestra organización en **[GitHub](https://github.com/devcito)**.
+Visítanos en **[Devcito](https://devcito.org)** o revisa nuestra organización en **[GitHub](https://github.com/programmercito)**.
 
 Hecho con ❤️ por **[Devcito](https://devcito.org)**.
