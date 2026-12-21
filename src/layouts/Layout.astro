@@ -94,6 +94,10 @@ const jsonLd = JSON.stringify({
         <!-- SEO Meta Tags -->
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <script is:inline>
           try {
             const saved = localStorage.getItem('devcito-theme');
@@ -126,18 +130,24 @@ const jsonLd = JSON.stringify({
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={image} />
+        <meta property="og:image:secure_url" content={image} />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Devcito Utils - Herramientas online para desarrolladores" />
 
         <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image" />
         <meta property="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={canonicalUrl} />
         <meta property="twitter:url" content={canonicalUrl} />
+        <meta name="twitter:title" content={title} />
         <meta property="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         <meta property="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
         <meta property="twitter:image" content={image} />
-        <meta property="twitter:image:alt" content="Devcito Utils - Herramientas online para desarrolladores" />
+        <meta name="twitter:image:alt" content="Devcito Utils - Herramientas online para desarrolladores" />
 
         <script type="application/ld+json" set:html={jsonLd} />
 
@@ -149,6 +159,7 @@ const jsonLd = JSON.stringify({
         </style>
 	</head>
 	<body>
+        <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
         <div class="bg-mesh" aria-hidden="true"></div>
         <Header currentPath={Astro.url.pathname} />
         <div class="h-20"></div>

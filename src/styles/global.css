@@ -9,6 +9,7 @@
   --text-main: #f3f4f6;
   --text-muted: #9ca3af;
   --border-glow: rgba(59, 130, 246, 0.3);
+  --button-shadow: rgba(37, 99, 235, 0.35);
   color-scheme: dark;
 }
 
@@ -31,6 +32,7 @@ body {
     color: var(--text-main);
     min-height: 100vh;
     overflow-x: hidden;
+    background: var(--bg-dark);
 }
 
 /* ── Mesh Background ───────────────────────────────────────────────── */
@@ -62,6 +64,23 @@ body {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     padding: 2rem;
     width: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.45s ease;
+}
+
+.tool-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0.07), transparent 22%, transparent 75%, rgba(56,189,248,0.05));
+}
+
+.tool-panel:hover {
+    transform: translateY(-3px);
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(56, 189, 248, 0.04);
 }
 
 .tool-label {
@@ -136,6 +155,8 @@ body {
     background: rgba(3, 7, 18, 0.8);
 }
 
+.tool-output-text { color: #34d399; }
+
 .tool-btn {
     display: inline-flex;
     align-items: center;
@@ -147,10 +168,10 @@ body {
     min-height: 2.75rem;
     padding: 0.75rem 1.5rem;
     border-radius: 0.875rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 3px 0 0 var(--accent, rgba(255, 255, 255, 0.1));
+    border: 1px solid color-mix(in srgb, var(--accent, #60a5fa) 42%, transparent);
+    box-shadow: 0 8px 24px -12px var(--button-shadow, rgba(37,99,235,.5));
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
     position: relative;
     white-space: nowrap;
     overflow: hidden;
@@ -169,8 +190,40 @@ body {
     pointer-events: none;
 }
 .tool-btn:hover::before { opacity: 1; }
-.tool-btn:hover { transform: translateY(-2px); }
+.tool-btn::after {
+    content: "";
+    position: absolute;
+    top: -80%;
+    left: -35%;
+    width: 28%;
+    height: 260%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+    transform: rotate(22deg) translateX(-220%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+.tool-btn:hover::after { transform: rotate(22deg) translateX(620%); }
+
+.tool-btn[id*="clear"]:not(:has(svg))::before {
+    content: "";
+    position: static;
+    display: block;
+    flex: 0 0 1rem;
+    width: 1rem;
+    height: 1rem;
+    inset: auto;
+    background: currentColor;
+    opacity: 0.9;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v6m4-6v6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v6m4-6v6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: none;
+}
+.tool-btn:hover { transform: translateY(-3px); }
 .tool-btn:active { transform: translateY(0) scale(0.96); }
+.tool-btn:disabled,
+.tool-btn[disabled] { opacity: 0.55; cursor: not-allowed; filter: saturate(0.65); }
+.tool-btn:disabled:hover,
+.tool-btn[disabled]:hover { transform: none; }
 .tool-btn:focus-visible {
     outline: 2px solid var(--accent, rgba(255, 255, 255, 0.5));
     outline-offset: 2px;
@@ -178,70 +231,137 @@ body {
 
 .tool-btn-primary {
     --accent: #3b82f6;
-    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 48%, #06b6d4);
     color: white;
-    box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px -5px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 8px 20px -5px var(--button-shadow);
+    background-size: 180% 180%;
+    animation: buttonGradient 5s ease infinite;
 }
 .tool-btn-primary:hover {
-    box-shadow: inset 3px 0 0 var(--accent), 0 14px 28px -6px rgba(37, 99, 235, 0.5);
+    box-shadow: 0 14px 28px -6px rgba(37, 99, 235, 0.5);
     filter: brightness(1.08);
 }
 
 .tool-btn-success {
     --accent: #10b981;
-    background: linear-gradient(135deg, #059669, #10b981);
+    background: linear-gradient(135deg, #047857, #059669 48%, #14b8a6);
     color: white;
-    box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px -5px rgba(5, 150, 105, 0.35);
+    box-shadow: 0 8px 20px -5px rgba(5, 150, 105, 0.35);
+    background-size: 180% 180%;
+    animation: buttonGradient 5s ease infinite;
 }
 .tool-btn-success:hover {
-    box-shadow: inset 3px 0 0 var(--accent), 0 14px 28px -6px rgba(5, 150, 105, 0.5);
+    box-shadow: 0 14px 28px -6px rgba(5, 150, 105, 0.5);
     filter: brightness(1.08);
 }
 
 .tool-btn-info {
     --accent: #06b6d4;
-    background: linear-gradient(135deg, #0891b2, #06b6d4);
+    background: linear-gradient(135deg, #0e7490, #0891b2 48%, #2563eb);
     color: white;
-    box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px -5px rgba(8, 145, 178, 0.35);
+    box-shadow: 0 8px 20px -5px rgba(8, 145, 178, 0.35);
+    background-size: 180% 180%;
+    animation: buttonGradient 5s ease infinite;
 }
 .tool-btn-info:hover {
-    box-shadow: inset 3px 0 0 var(--accent), 0 14px 28px -6px rgba(8, 145, 178, 0.5);
+    box-shadow: 0 14px 28px -6px rgba(8, 145, 178, 0.5);
     filter: brightness(1.08);
 }
 
 .tool-btn-secondary {
     --accent: #a855f7;
-    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    background: linear-gradient(135deg, #6d28d9, #7c3aed 48%, #c026d3);
     color: white;
-    box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px -5px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 8px 20px -5px rgba(124, 58, 237, 0.35);
+    background-size: 180% 180%;
+    animation: buttonGradient 5s ease infinite;
 }
 .tool-btn-secondary:hover {
-    box-shadow: inset 3px 0 0 var(--accent), 0 14px 28px -6px rgba(124, 58, 237, 0.5);
+    box-shadow: 0 14px 28px -6px rgba(124, 58, 237, 0.5);
     filter: brightness(1.08);
 }
 
 .tool-btn-warning {
     --accent: #fbbf24;
-    background: linear-gradient(135deg, #d97706, #fbbf24);
+    background: linear-gradient(135deg, #b45309, #d97706 48%, #f59e0b);
     color: #451a03;
-    box-shadow: inset 3px 0 0 var(--accent), 0 8px 20px -5px rgba(217, 119, 6, 0.35);
+    box-shadow: 0 8px 20px -5px rgba(217, 119, 6, 0.35);
+    background-size: 180% 180%;
+    animation: buttonGradient 5s ease infinite;
 }
 .tool-btn-warning:hover {
-    box-shadow: inset 3px 0 0 var(--accent), 0 14px 28px -6px rgba(217, 119, 6, 0.5);
+    box-shadow: 0 14px 28px -6px rgba(217, 119, 6, 0.5);
     filter: brightness(1.08);
 }
 
 .tool-btn-ghost {
-    --accent: #9ca3af;
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-muted);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    --accent: #60a5fa;
+    --button-shadow: rgba(37, 99, 235, .42);
+    background: linear-gradient(135deg, rgba(15, 23, 42, .96), rgba(30, 64, 175, .72) 52%, rgba(8, 145, 178, .78));
+    background-size: 180% 180%;
+    color: #dbeafe;
+    border-color: rgba(96, 165, 250, .4);
+    animation: buttonGradient 5s ease infinite;
 }
 .tool-btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-main);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, rgba(30, 64, 175, .96), rgba(8, 145, 178, .86) 52%, rgba(37, 99, 235, .96));
+    color: white;
+    border-color: rgba(125, 211, 252, .75);
+    box-shadow: 0 14px 30px -10px rgba(14, 165, 233, .6);
 }
+
+/* Only the copy action follows the primary action button style. */
+#copy-btn.tool-btn-ghost {
+    --accent: #3b82f6;
+    --button-shadow: rgba(37, 99, 235, .35);
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    background-size: 180% 180%;
+    color: white;
+    border-color: rgba(96, 165, 250, .55);
+    box-shadow: 0 8px 20px -5px var(--button-shadow);
+    animation: buttonGradient 5s ease infinite;
+}
+
+#copy-btn.tool-btn-ghost:hover {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    border-color: rgba(147, 197, 253, .8);
+    box-shadow: 0 14px 28px -6px rgba(37, 99, 235, .5);
+}
+
+@keyframes buttonGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes toolReveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tool-panel,
+.tool-card {
+    animation: toolReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tool-card-wrapper {
+    animation: toolReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--card-index, 0) * 45ms);
+}
+
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 200;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    background: #2563eb;
+    color: white;
+    font-weight: 700;
+    transition: top .2s ease;
+}
+
+.skip-link:focus { top: 1rem; }
 
 .tool-output-panel {
     background: rgba(3, 7, 18, 0.7);
@@ -402,10 +522,20 @@ body {
   border-color: #cbddef;
   color: #102443;
 }
+[data-theme="light"] .tool-output-text { color: #047857; }
 [data-theme="light"] :is(.tool-input, .tool-select, .tool-textarea):focus { background-color: white; }
 [data-theme="light"] .tool-input::placeholder, [data-theme="light"] .tool-textarea::placeholder { color: #7185a3; }
 [data-theme="light"] .tool-stat-card { background: #f1f7ff; border-color: #d7e5f5; }
-[data-theme="light"] .tool-btn-ghost { background: #eff6ff; color: #385571; border-color: #cbddef; }
+[data-theme="light"] .tool-btn-ghost {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb 48%, #0891b2);
+  color: #dbeafe;
+  border-color: rgba(37, 99, 235, .45);
+}
+[data-theme="light"] #copy-btn.tool-btn-ghost {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border-color: rgba(96, 165, 250, .55);
+}
 [data-theme="light"] .tool-error { color: #b91c1c; }
 [data-theme="light"] .tool-success-msg { color: #047857; }
 [data-theme="light"] .tool-info-msg { color: #526781; }

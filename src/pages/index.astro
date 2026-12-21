@@ -176,6 +176,19 @@ const tools = [
         isNew: true,
     },
 ];
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Herramientas para desarrolladores de Devcito Utils",
+  numberOfItems: tools.length,
+  itemListElement: tools.map((tool, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: tool.title,
+    url: tool.href.startsWith("http") ? tool.href : new URL(`${tool.href.replace(/\/+$/, '')}/`, Astro.site).href,
+  })),
+};
 ---
 
 <Layout
@@ -244,7 +257,8 @@ const tools = [
 
 </style>
 
-<main class="relative min-h-screen">
+<main id="main-content" class="relative min-h-screen">
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema).replace(/</g, '\\u003c')} />
   <!-- Texture Overlay -->
   <div class="grain fixed inset-0 pointer-events-none z-50"></div>
 
@@ -336,8 +350,8 @@ const tools = [
       </div>
 
       <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {tools.map((tool) => (
-          <div class="tool-card-wrapper h-full" data-title={tool.title} data-description={tool.description} data-href={tool.href}>
+        {tools.map((tool, index) => (
+          <div class="tool-card-wrapper h-full" style={`--card-index: ${index}`} data-title={tool.title} data-description={tool.description} data-href={tool.href}>
             <ToolCard {...tool} />
           </div>
         ))}
