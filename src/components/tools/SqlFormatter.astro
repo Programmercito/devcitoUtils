@@ -51,7 +51,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="space-y-2">
                 <label for="sql-input" class="tool-label">SQL de entrada</label>
-                <textarea id="sql-input" rows="16" class="tool-textarea" placeholder="Pegá tu SQL aquí..."></textarea>
+                <textarea id="sql-input" rows="16" class="tool-textarea" data-i18n-placeholder="placeholder.sql" placeholder="Pegá tu SQL aquí..."></textarea>
             </div>
             <div class="space-y-2">
                 <label for="sql-output" class="tool-label">Resultado</label>
@@ -152,13 +152,13 @@
     function formatSql() {
         const text = sqlInput.value.trim();
         if (!text) {
-            showStatus('El área de entrada está vacía.', 'error');
+            showStatus(document.documentElement.lang === 'en' ? 'The input area is empty.' : 'El área de entrada está vacía.', 'error');
             return;
         }
 
         const formatter = window.sqlFormatter;
         if (!formatter) {
-            showStatus('El formateador aún se está cargando...', 'info');
+            showStatus(document.documentElement.lang === 'en' ? 'The formatter is still loading...' : 'El formateador aún se está cargando...', 'info');
             return;
         }
 
@@ -175,13 +175,13 @@
     function minifySql() {
         const text = sqlInput.value.trim();
         if (!text) {
-            showStatus('El área de entrada está vacía.', 'error');
+            showStatus(document.documentElement.lang === 'en' ? 'The input area is empty.' : 'El área de entrada está vacía.', 'error');
             return;
         }
 
         const formatter = window.sqlFormatter;
         if (!formatter) {
-            showStatus('El formateador aún se está cargando...', 'info');
+            showStatus(document.documentElement.lang === 'en' ? 'The formatter is still loading...' : 'El formateador aún se está cargando...', 'info');
             return;
         }
 

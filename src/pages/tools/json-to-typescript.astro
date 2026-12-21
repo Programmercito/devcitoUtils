@@ -10,7 +10,7 @@ import JsonToTypescript from '../../components/tools/JsonToTypescript.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12 max-w-4xl">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Generador de TypeScript desde JSON</h1>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">JSON to TypeScript Generator</h1>
             <p class="text-lg text-gray-400 mt-4">
                 Pegá tu JSON y obtené <code class="text-blue-400">interface</code> o <code class="text-blue-400">type</code> de TypeScript listos para copiar. Todo se procesa en tu navegador: tus datos nunca salen de tu máquina.
             </p>
@@ -20,8 +20,8 @@ import JsonToTypescript from '../../components/tools/JsonToTypescript.astro';
         </div>
 
         <!-- SEO / Help Content -->
-        <div class="mt-16 w-full max-w-5xl space-y-12">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl space-y-12" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Cómo funciona?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Esta herramienta analiza la estructura de tu JSON y genera declaraciones de TypeScript. Para cada objeto anidado crea un tipo con nombre propio, infiere primitivos (<code class="text-emerald-300">string</code>, <code class="text-emerald-300">number</code>, <code class="text-emerald-300">boolean</code>), detecta arrays y mergea objetos cuando un array contiene múltiples elementos.
@@ -49,7 +49,7 @@ import JsonToTypescript from '../../components/tools/JsonToTypescript.astro';
                 </div>
             </div>
 
-            <div class="tool-panel prose prose-invert max-w-none">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">Ejemplo de uso</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Si pegás este JSON:

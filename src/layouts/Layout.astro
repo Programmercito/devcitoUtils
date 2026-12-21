@@ -1,6 +1,8 @@
 ---
 import Header from '../components/Header.astro';
 import { canonicalUrl as getCanonicalUrl } from '../utils/seo.mjs';
+import { pageTranslations } from '../i18n/translations';
+import { fullEnglishToolContent, fullEnglishToolContentBlocks } from '../i18n/tool-content-en';
 import "../styles/global.css";
 
 export interface Props {
@@ -17,16 +19,25 @@ const {
 
 if (!Astro.site) throw new Error('Astro site is required for SEO metadata.');
 const canonicalUrl = getCanonicalUrl(Astro.site, Astro.url.pathname);
+const englishUrl = `${canonicalUrl}?lang=en`;
 const homeUrl = getCanonicalUrl(Astro.site, '/');
 const image = new URL('/social-card.png', Astro.site).href;
-const pageName = title.replace(/\s*\|\s*Devcito Utils$/, '');
+const isToolPage = Astro.url.pathname.startsWith('/tools/');
+const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
+const englishPage = isToolPage && slug ? pageTranslations.en[slug] : undefined;
+const initialTitle = englishPage ? `${englishPage.title} | Devcito Utils` : title;
+const initialDescription = englishPage?.description ?? description;
+const pageName = initialTitle.replace(/\s*\|\s*Devcito Utils$/, '');
+const englishExplanationBlocks = isToolPage && slug
+  ? (fullEnglishToolContentBlocks[slug]
+      ?? (fullEnglishToolContent[slug] ? [fullEnglishToolContent[slug]] : []))
+  : [];
 const seoKeywords = keywords ?? [
   pageName,
   'herramientas online para desarrolladores',
   'utilidades de desarrollo web',
   'herramientas gratuitas y privadas',
 ].join(', ');
-const isToolPage = Astro.url.pathname.startsWith('/tools/');
 const breadcrumbItems = [
   {
     "@type": "ListItem",
@@ -52,7 +63,7 @@ const graph = [
     name: "Devcito Utils",
     url: homeUrl,
     description: "Herramientas online gratuitas, rápidas y privadas para desarrolladores.",
-    inLanguage: "es",
+    inLanguage: ["es", "en"],
     publisher: { "@id": `${homeUrl}#organization` },
   },
   {
@@ -65,10 +76,10 @@ const graph = [
   {
     "@type": "WebPage",
     "@id": `${canonicalUrl}#webpage`,
-    name: title,
-     description,
+    name: initialTitle,
+     description: initialDescription,
      url: canonicalUrl,
-     inLanguage: "es",
+     inLanguage: ["es", "en"],
      isPartOf: { "@id": `${homeUrl}#website` },
      ...(isToolPage ? { mainEntity: { "@id": `${canonicalUrl}#application` } } : {}),
      ...(isToolPage ? { breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` } } : {}),
@@ -83,14 +94,15 @@ const graph = [
       "@type": "WebApplication",
       "@id": `${canonicalUrl}#application`,
       name: pageName,
-      description,
+      description: initialDescription,
       url: canonicalUrl,
       applicationCategory: "DeveloperApplication",
       applicationSubCategory: "Developer utility",
       operatingSystem: "Web browser",
       browserRequirements: "Requires JavaScript",
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-      featureList: description,
+       featureList: initialDescription,
+       availableLanguage: ["es", "en"],
     },
   ] : []),
 ];
@@ -101,7 +113,7 @@ const jsonLd = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 
-<html lang="es">
+<html lang="en" data-language="en">
 	<head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WG7WJG9NE3"></script>
@@ -129,15 +141,31 @@ const jsonLd = JSON.stringify({
             document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
         </script>
+        <script is:inline>
+          try {
+            const requestedLanguage = new URLSearchParams(location.search).get('lang');
+            const savedLanguage = localStorage.getItem('devcito-language');
+            const language = requestedLanguage === 'en' || requestedLanguage === 'es'
+              ? requestedLanguage
+              : savedLanguage === 'en' || savedLanguage === 'es'
+                ? savedLanguage
+                : 'en';
+            document.documentElement.lang = language;
+            document.documentElement.dataset.language = language;
+          } catch (error) {
+            document.documentElement.lang = 'en';
+          }
+        </script>
         <meta name="robots" content="index, follow" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-		<title>{title}</title>
-        <meta name="description" content={description} />
+		<title>{initialTitle}</title>
+        <meta name="description" content={initialDescription} />
         <meta name="keywords" content={seoKeywords} />
         <meta name="author" content="Devcito Utils" />
         <meta name="theme-color" content="#030712" />
         <link rel="canonical" href={canonicalUrl} />
         <link rel="alternate" href={canonicalUrl} hrefLang="es" />
+        <link rel="alternate" href={englishUrl} hrefLang="en" />
         <link rel="alternate" href={canonicalUrl} hrefLang="x-default" />
 
         <!-- Favicon -->
@@ -147,9 +175,10 @@ const jsonLd = JSON.stringify({
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Devcito Utils" />
         <meta property="og:locale" content="es_ES" />
+        <meta property="og:locale:alternate" content="en_US" />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        <meta property="og:title" content={initialTitle} />
+        <meta property="og:description" content={initialDescription} />
         <meta property="og:image" content={image} />
         <meta property="og:image:secure_url" content={image} />
         <meta property="og:image:type" content="image/png" />
@@ -162,10 +191,10 @@ const jsonLd = JSON.stringify({
         <meta property="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content={canonicalUrl} />
         <meta property="twitter:url" content={canonicalUrl} />
-        <meta name="twitter:title" content={title} />
-        <meta property="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta property="twitter:description" content={description} />
+        <meta name="twitter:title" content={initialTitle} />
+        <meta property="twitter:title" content={initialTitle} />
+        <meta name="twitter:description" content={initialDescription} />
+        <meta property="twitter:description" content={initialDescription} />
         <meta name="twitter:image" content={image} />
         <meta property="twitter:image" content={image} />
         <meta name="twitter:image:alt" content="Devcito Utils - Herramientas online para desarrolladores" />
@@ -180,19 +209,26 @@ const jsonLd = JSON.stringify({
         </style>
 	</head>
 	<body>
-        <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <div class="bg-mesh" aria-hidden="true"></div>
         <Header currentPath={Astro.url.pathname} />
         <div class="h-20"></div>
         {isToolPage && (
           <nav aria-label="Ruta de navegación" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-sm text-gray-400">
             <ol class="flex flex-wrap items-center gap-2">
-              <li><a href="/" class="hover:text-white focus-visible:outline-2 focus-visible:outline-blue-400">Inicio</a></li>
+               <li><a href="/" data-i18n="breadcrumb.home" class="hover:text-white focus-visible:outline-2 focus-visible:outline-blue-400">Home</a></li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" class="text-gray-300">{pageName}</li>
+              <li aria-current="page" class="text-gray-300"><span id="breadcrumb-page-name">{pageName}</span></li>
             </ol>
           </nav>
         )}
 		<slot />
+        {isToolPage && englishExplanationBlocks.length > 0 && (
+          <div class={slug === 'json-to-typescript' ? 'mt-16 w-full max-w-5xl mx-auto space-y-12' : 'mt-16 w-full max-w-5xl mx-auto'} data-language-content="en">
+            {englishExplanationBlocks.map((block) => (
+              <div class="tool-panel prose prose-invert max-w-none" set:html={block}></div>
+            ))}
+          </div>
+        )}
 	</body>
 </html>

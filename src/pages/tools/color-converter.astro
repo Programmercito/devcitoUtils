@@ -9,16 +9,16 @@ import ColorConverter from '../../components/tools/ColorConverter.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Conversor de Colores</h1>
-            <p class="text-lg text-gray-400 mt-2">Transforma colores entre múltiples formatos al instante y copia el resultado.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">Color Converter</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Convert colors between HEX, RGB, HSL, HSV, and CMYK.</p>
         </div>
         <div class="w-full">
             <ColorConverter />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Qué formatos soporta?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     El conversor trabaja internamente con el modelo sRGBA de 8 bits y permite cambiar entre HEX, RGB/RGBA, HSL/HSLA, HSV/HSVA y CMYK/CMYKA. Todos los valores se normalizan y recortan a rangos válidos automáticamente.

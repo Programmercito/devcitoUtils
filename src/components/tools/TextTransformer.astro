@@ -17,7 +17,7 @@
         <textarea
             id="text-input"
             class="tool-textarea h-40 resize-none"
-            placeholder="Escribe o pega texto aquí..."
+            data-i18n-placeholder="placeholder.transformer" placeholder="Escribí o pegá texto aquí..."
             spellcheck="false"
         ></textarea>
 
@@ -146,7 +146,7 @@
                 if (!value) return;
                 navigator.clipboard.writeText(value).then(() => {
                     const orig = btn.innerHTML;
-                    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ¡Listo!`;
+                    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ${document.documentElement.lang === 'en' ? 'Done!' : '¡Listo!'}`;
                     btn.classList.add('!text-emerald-400');
                     setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('!text-emerald-400'); }, 2000);
                 });
@@ -174,7 +174,7 @@
         if (!block.replace(/\s/g, '')) return;
         navigator.clipboard.writeText(block).then(() => {
             const orig = copyAllBtn.innerHTML;
-            copyAllBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ¡Copiados!`;
+            copyAllBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ${document.documentElement.lang === 'en' ? 'Copied!' : '¡Copiados!'}`;
             copyAllBtn.classList.add('!text-emerald-400');
             setTimeout(() => { copyAllBtn.innerHTML = orig; copyAllBtn.classList.remove('!text-emerald-400'); }, 2000);
         });

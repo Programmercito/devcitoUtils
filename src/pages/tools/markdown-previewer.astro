@@ -9,16 +9,16 @@ import MarkdownPreviewer from '../../components/tools/MarkdownPreviewer.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Previsualizador de Markdown</h1>
-            <p class="text-lg text-gray-400 mt-2">Escribe Markdown y ve el resultado renderizado en HTML en tiempo real.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">Markdown Previewer</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Write Markdown and preview its HTML in real time.</p>
         </div>
         <div class="w-full">
             <MarkdownPreviewer />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">Domina el Formato Markdown</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Markdown es un lenguaje de marcado ligero que permite aplicar formato a un texto de forma sencilla y rápida, utilizando una sintaxis fácil de leer y escribir. Se ha convertido en el estándar indiscutible para la documentación de software, READMEs en GitHub y contenido para plataformas web. Nuestro previsualizador te permite ver el resultado final en HTML en tiempo real mientras escribes.
@@ -41,7 +41,7 @@ import MarkdownPreviewer from '../../components/tools/MarkdownPreviewer.astro';
 
                 <h3 class="text-2xl font-bold text-white mb-4">¿Por qué usar Markdown?</h3>
                 <ul class="list-disc list-inside text-gray-300 space-y-3 mb-6">
-                    <li><span class="text-white font-semibold">Portabilidad:</span> Los archivos `.md` son archivos de texto plano que se pueden abrir y leer en cualquier dispositivo.</li>
+                    <li><span class="text-white font-semibold">Portabilidad:</span> Los archivos <code>.md</code> son archivos de texto plano que se pueden abrir y leer en cualquier dispositivo.</li>
                     <li><span class="text-white font-semibold">Control de Versiones:</span> Al ser texto plano, es ideal para ser gestionado con herramientas como Git, permitiendo ver diferencias (diffs) claras.</li>
                     <li><span class="text-white font-semibold">Enfoque en el Contenido:</span> La sintaxis minimalista te permite concentrarte en escribir en lugar de pelear con menús de formato complejos.</li>
                 </ul>

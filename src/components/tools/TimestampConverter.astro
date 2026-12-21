@@ -17,19 +17,19 @@
             <!-- Timestamp → Date -->
             <div class="space-y-4">
                 <label for="timestamp-input" class="tool-label">Unix Timestamp → Fecha</label>
-                <input type="number" id="timestamp-input" class="tool-input !font-mono" placeholder="Ej: 1672531200" value="1715983200">
+                <input type="number" id="timestamp-input" class="tool-input !font-mono" data-i18n-placeholder="placeholder.timestamp" placeholder="Ej: 1672531200" value="1715983200">
                 
                 <div class="tool-output-panel space-y-3">
                     <div class="flex flex-col gap-1">
-                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Local</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold" data-i18n="timestamp.local">Local</span>
                         <span id="local-time" class="text-blue-300 font-medium">—</span>
                     </div>
                     <div class="flex flex-col gap-1 pt-2 border-t border-white/5">
-                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">UTC</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold" data-i18n="timestamp.utc">UTC</span>
                         <span id="utc-time" class="text-blue-300 font-medium">—</span>
                     </div>
                     <div class="flex flex-col gap-1 pt-2 border-t border-white/5">
-                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Relativo</span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold" data-i18n="timestamp.relative">Relativo</span>
                         <span id="relative-time" class="text-emerald-400 font-bold">—</span>
                     </div>
                 </div>
@@ -41,9 +41,9 @@
                 <input type="datetime-local" id="date-input" class="tool-input">
                 
                 <div class="tool-output-panel flex flex-col items-center justify-center min-h-[160px] gap-2">
-                    <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Resultado (Segundos)</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold" data-i18n="timestamp.result">Resultado (Segundos)</span>
                     <p class="text-3xl font-black font-mono text-emerald-400 tracking-wider" id="timestamp-output">—</p>
-                    <button id="copy-timestamp-btn" class="tool-btn tool-btn-ghost !py-1 !px-3 !text-[10px] mt-2">Copiar</button>
+                    <button id="copy-timestamp-btn" data-i18n="tool.button.copy-btn" class="tool-btn tool-btn-ghost !py-1 !px-3 !text-[10px] mt-2">Copiar</button>
                 </div>
             </div>
         </div>
@@ -59,7 +59,7 @@
     const utcTimeOutput = document.getElementById('utc-time')!;
     const relativeTimeOutput = document.getElementById('relative-time')!;
     const timestampOutput = document.getElementById('timestamp-output')!;
-    const rtf = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+    const getLocale = () => document.documentElement.lang === 'en' ? 'en-US' : 'es-ES';
 
     function updateDates() {
         const timestamp = parseInt(timestampInput.value, 10);
@@ -70,7 +70,7 @@
             return; 
         }
         const date = new Date(timestamp * 1000);
-        localTimeOutput.textContent = date.toLocaleString('es-ES', { 
+        localTimeOutput.textContent = date.toLocaleString(getLocale(), { 
             weekday: 'long', 
             year: 'numeric', 
             month: 'long', 
@@ -84,6 +84,7 @@
         const diffInSeconds = Math.round((date.getTime() - Date.now()) / 1000);
         const absSeconds = Math.abs(diffInSeconds);
         
+        const rtf = new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto' });
         if (absSeconds < 60) relativeTimeOutput.textContent = rtf.format(diffInSeconds, 'second');
         else if (absSeconds < 3600) relativeTimeOutput.textContent = rtf.format(Math.round(diffInSeconds / 60), 'minute');
         else if (absSeconds < 86400) relativeTimeOutput.textContent = rtf.format(Math.round(diffInSeconds / 3600), 'hour');
@@ -107,6 +108,7 @@
 
     timestampInput.addEventListener('input', updateDates);
     dateInput.addEventListener('input', updateTimestamp);
+    window.addEventListener('devcito-language-change', updateDates);
     nowBtn?.addEventListener('click', setNow);
     
     copyBtn?.addEventListener('click', () => {
@@ -114,7 +116,7 @@
         if (val && val !== '—') {
             navigator.clipboard.writeText(val).then(() => {
                 const orig = copyBtn.textContent;
-                copyBtn.textContent = '¡Copiado!';
+                copyBtn.textContent = document.documentElement.lang === 'en' ? 'Copied!' : '¡Copiado!';
                 setTimeout(() => { copyBtn.textContent = orig; }, 2000);
             });
         }

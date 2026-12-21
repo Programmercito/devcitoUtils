@@ -9,7 +9,7 @@ import SSHKeyGenerator from '../../components/tools/SSHKeyGenerator.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-10">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Generador de Llaves SSH</h1>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">SSH Key Generator</h1>
             <p class="text-lg text-gray-400 mt-2 max-w-2xl mx-auto">
                 Crea un par de llaves <strong class="text-gray-300">RSA</strong> (privada y pública) para SSH directamente en tu navegador.
                 Sin servidores, sin rastreo — 100% local y seguro.
@@ -21,8 +21,8 @@ import SSHKeyGenerator from '../../components/tools/SSHKeyGenerator.astro';
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">Seguridad Máxima con Llaves SSH RSA</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Las llaves SSH (Secure Shell) son un método de autenticación extremadamente seguro que utiliza criptografía de clave pública para establecer conexiones entre computadoras. A diferencia de las contraseñas tradicionales, una llave SSH es prácticamente imposible de adivinar mediante ataques de fuerza bruta. Nuestro generador utiliza algoritmos modernos para crear pares de llaves RSA robustos directamente en tu navegador.
@@ -38,7 +38,7 @@ import SSHKeyGenerator from '../../components/tools/SSHKeyGenerator.astro';
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
                         <h3 class="text-xl font-bold text-cyan-400 mb-3">Privacidad Absoluta</h3>
                         <p class="text-sm text-gray-400">
-                            La generación de la llave ocurre íntegramente mediante JavaScript en el lado del cliente. Tus llaves privadas **nunca** se envían a nuestros servidores ni se almacenan en ninguna parte. Tú tienes el control total de tus credenciales desde el primer segundo.
+                            La generación de la llave ocurre íntegramente mediante JavaScript en el lado del cliente. Tus llaves privadas <strong>nunca</strong> se envían a nuestros servidores ni se almacenan en ninguna parte. Tú tienes el control total de tus credenciales desde el primer segundo.
                         </p>
                     </div>
                 </div>
@@ -48,13 +48,13 @@ import SSHKeyGenerator from '../../components/tools/SSHKeyGenerator.astro';
                     Cuando generas un par de llaves, obtienes dos archivos distintos que funcionan en conjunto:
                 </p>
                 <ul class="list-disc list-inside text-gray-300 space-y-3 mb-8">
-                    <li><span class="text-white font-semibold">Llave Pública (`id_rsa.pub`):</span> Es la que instalas en el servidor al que quieres acceder (por ejemplo, en el archivo `authorized_keys`). Puedes compartirla libremente.</li>
-                    <li><span class="text-white font-semibold">Llave Privada (`id_rsa`):</span> Es tu "llave maestra". Debes guardarla en un lugar seguro y **nunca compartirla**. Es la que permite identificarte ante el servidor que tiene tu llave pública.</li>
+                    <li><span class="text-white font-semibold">Llave Pública (<code>id_rsa.pub</code>):</span> Es la que instalas en el servidor al que quieres acceder (por ejemplo, en el archivo <code>authorized_keys</code>). Puedes compartirla libremente.</li>
+                    <li><span class="text-white font-semibold">Llave Privada (<code>id_rsa</code>):</span> Es tu "llave maestra". Debes guardarla en un lugar seguro y <strong>nunca compartirla</strong>. Es la que permite identificarte ante el servidor que tiene tu llave pública.</li>
                 </ul>
 
                 <div class="bg-amber-600/10 border-l-4 border-amber-500 p-6 rounded-r-2xl">
                     <p class="text-sm text-amber-200 italic">
-                        <strong>Recomendación de Seguridad:</strong> Siempre descarga y guarda tus llaves en un directorio seguro (como `~/.ssh/` en Linux/Mac) y asegúrate de aplicar los permisos correctos (`chmod 600 id_rsa`) para que solo tú puedas leer el archivo de la llave privada.
+                        <strong>Recomendación de Seguridad:</strong> Siempre descarga y guarda tus llaves en un directorio seguro (como <code>~/.ssh/</code> en Linux/Mac) y asegúrate de aplicar los permisos correctos (<code>chmod 600 id_rsa</code>) para que solo tú puedas leer el archivo de la llave privada.
                     </p>
                 </div>
             </div>

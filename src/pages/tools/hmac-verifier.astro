@@ -9,19 +9,19 @@ import HMACVerifier from '../../components/tools/HMACVerifier.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Generador y Verificador de Firma HMAC</h1>
-            <p class="text-lg text-gray-400 mt-2">Crea o comprueba si una firma HMAC-SHA256 es válida para un mensaje y una clave secreta.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">HMAC Signature Verifier</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Generate and verify HMAC-SHA256 signatures locally.</p>
         </div>
         <div class="w-full">
             <HMACVerifier />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Qué es HMAC y cómo funciona?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
-                    HMAC (Hash-based Message Authentication Code) es un tipo específico de código de autenticación de mensajes que utiliza una función hash criptográfica combinada con una **clave secreta**. A diferencia de un hash estándar, el HMAC proporciona tanto integridad como **autenticidad**, asegurando que el mensaje no solo es correcto, sino que proviene de una fuente legítima que posee la clave.
+                    HMAC (Hash-based Message Authentication Code) es un tipo específico de código de autenticación de mensajes que utiliza una función hash criptográfica combinada con una <strong>clave secreta</strong>. A diferencia de un hash estándar, el HMAC proporciona tanto integridad como <strong>autenticidad</strong>, asegurando que el mensaje no solo es correcto, sino que proviene de una fuente legítima que posee la clave.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">

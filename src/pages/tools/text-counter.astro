@@ -9,16 +9,16 @@ import TextCounter from '../../components/tools/TextCounter.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Contador de Palabras y Caracteres</h1>
-            <p class="text-lg text-gray-400 mt-2">Analiza tu texto en tiempo real para contar caracteres, palabras, líneas y más.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">Text Counter</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Count characters, words, lines, and bytes.</p>
         </div>
         <div class="w-full">
             <TextCounter />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">Análisis Preciso de Texto</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Ya sea que estés redactando contenido para SEO, escribiendo mensajes para redes sociales con límites estrictos o analizando archivos de configuración extensos, conocer las dimensiones exactas de tu texto es vital. Nuestro contador de texto proporciona métricas detalladas en tiempo real para que nunca pierdas de vista los límites de tu contenido.
@@ -52,7 +52,7 @@ import TextCounter from '../../components/tools/TextCounter.astro';
                 <ul class="list-disc list-inside text-gray-300 space-y-3 mb-6">
                     <li><span class="text-white font-semibold">Redacción SEO:</span> Asegúrate de que tus meta-títulos y meta-descripciones no se corten en los resultados de búsqueda de Google.</li>
                     <li><span class="text-white font-semibold">Copywriting:</span> Mantente dentro de los límites de caracteres de Twitter, LinkedIn o anuncios de Google Ads.</li>
-                    <li><span class="text-white font-semibold">Desarrollo:</span> Verifica que las cadenas de texto no superen los límites de los campos `VARCHAR` o `TEXT` en tu base de datos.</li>
+                    <li><span class="text-white font-semibold">Desarrollo:</span> Verifica que las cadenas de texto no superen los límites de los campos <code>VARCHAR</code> o <code>TEXT</code> en tu base de datos.</li>
                     <li><span class="text-white font-semibold">Calidad de Datos:</span> Identifica rápidamente líneas vacías o espacios redundantes en grandes bloques de texto.</li>
                 </ul>
 

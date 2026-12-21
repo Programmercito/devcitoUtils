@@ -13,7 +13,7 @@
 
             <div class="flex flex-wrap items-center gap-6">
                 <div class="flex items-center gap-3">
-                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Encoding</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider" data-i18n="base64.encoding">Encoding</span>
                     <select id="text-encoding-select" class="tool-select !py-1.5 !px-3 !text-xs !bg-gray-800/50 w-32">
                         <option value="utf-8">UTF-8</option>
                         <option value="ascii">ASCII</option>
@@ -25,13 +25,13 @@
                     <label class="flex items-center gap-2 cursor-pointer group">
                         <input type="checkbox" id="url-safe-checkbox" class="sr-only peer">
                         <div class="w-9 h-5 bg-gray-700 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 relative"></div>
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider group-hover:text-gray-300 transition-colors">URL-Safe</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider group-hover:text-gray-300 transition-colors" data-i18n="base64.urlSafe">URL-Safe</span>
                     </label>
 
                     <label class="flex items-center gap-2 cursor-pointer group">
                         <input type="checkbox" id="url-encoded-checkbox" class="sr-only peer">
                         <div class="w-9 h-5 bg-gray-700 rounded-full peer peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4 relative"></div>
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider group-hover:text-gray-300 transition-colors">URL-Encode</span>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider group-hover:text-gray-300 transition-colors" data-i18n="base64.urlEncode">URL-Encode</span>
                     </label>
                 </div>
             </div>
@@ -40,7 +40,7 @@
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <label class="tool-label !mb-0">Entrada</label>
+                    <label class="tool-label !mb-0" data-i18n="tool.input">Entrada</label>
                     <div class="flex items-center gap-4">
                         <span id="input-char-count" class="text-[10px] font-mono text-gray-500 uppercase tracking-tight">0 chars</span>
                         <button id="clear-input-btn" class="tool-btn tool-btn-ghost !py-1 !px-2 !text-[10px] uppercase tracking-wider">
@@ -51,13 +51,13 @@
                 <textarea
                     id="base64-input"
                     class="tool-textarea h-64 resize-none"
-                    placeholder="Escribe o pega aquí el texto o Base64..."
+                    data-i18n-placeholder="placeholder.base64Input" placeholder="Escribí o pegá aquí el texto o Base64..."
                 >DevcitoUtils es una colección de herramientas útiles para desarrolladores. ¡Pruébala!</textarea>
             </div>
 
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <label class="tool-label !mb-0">Salida</label>
+                    <label class="tool-label !mb-0" data-i18n="tool.output">Salida</label>
                     <div class="flex items-center gap-4">
                         <span id="output-char-count" class="text-[10px] font-mono text-gray-500 uppercase tracking-tight">0 chars</span>
                         <button id="copy-btn" class="tool-btn tool-btn-ghost !py-1 !px-2 !text-[10px] uppercase tracking-wider">
@@ -72,7 +72,7 @@
                     id="base64-output"
                     class="tool-textarea tool-output-text h-64 resize-none !border-emerald-500/20"
                     readonly
-                    placeholder="El resultado aparecerá aquí..."
+                    data-i18n-placeholder="placeholder.base64Output" placeholder="El resultado aparecerá aquí..."
                 ></textarea>
             </div>
         </div>
@@ -121,20 +121,20 @@
   // ── Char counters ────────────────────────────────────────────────────────────
   input.addEventListener('input', () => {
     const n = input.value.length;
-    inputCount.textContent = n.toLocaleString() + ' chars';
+    inputCount.textContent = n.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'es-ES') + ' chars';
   });
 
   function updateOutputCount() {
     const n = output.value.length;
-    outputCount.textContent = n > 0 ? n.toLocaleString() + ' chars' : '0 chars';
+    outputCount.textContent = n > 0 ? n.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'es-ES') + ' chars' : '0 chars';
   }
 
   // ── Mode UI helpers ──────────────────────────────────────────────────────────
   function setMode(mode: 'encoding' | 'decoding' | 'ready' | 'error') {
     const cfg: Record<string, { dot: string; label: string; dotColor: string }> = {
-      encoding: { dot: 'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]',   label: 'Codificado', dotColor: 'bg-blue-500' },
-      decoding: { dot: 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]', label: 'Decodificado', dotColor: 'bg-emerald-500' },
-      ready:    { dot: 'bg-gray-500 shadow-none',                      label: 'Listo', dotColor: 'bg-gray-500' },
+      encoding: { dot: 'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]',   label: document.documentElement.lang === 'en' ? 'Encoded' : 'Codificado', dotColor: 'bg-blue-500' },
+      decoding: { dot: 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]', label: document.documentElement.lang === 'en' ? 'Decoded' : 'Decodificado', dotColor: 'bg-emerald-500' },
+      ready:    { dot: 'bg-gray-500 shadow-none',                      label: document.documentElement.lang === 'en' ? 'Ready' : 'Listo', dotColor: 'bg-gray-500' },
       error:    { dot: 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]',     label: 'Error', dotColor: 'bg-red-500' },
     };
     const c = cfg[mode];
@@ -170,7 +170,7 @@
       const arr = new Uint8Array(text.length);
       for (let i = 0; i < text.length; i++) {
         const code = text.charCodeAt(i);
-        if (code > 127) throw new Error(`El caracter "${text[i]}" no es válido en ASCII.`);
+        if (code > 127) throw new Error(document.documentElement.lang === 'en' ? `Character "${text[i]}" is not valid ASCII.` : `El caracter "${text[i]}" no es válido en ASCII.`);
         arr[i] = code;
       }
       bytes = arr;
@@ -178,7 +178,7 @@
       const arr = new Uint8Array(text.length);
       for (let i = 0; i < text.length; i++) {
         const code = text.charCodeAt(i);
-        if (code > 255) throw new Error(`El caracter "${text[i]}" no es válido en Latin1.`);
+        if (code > 255) throw new Error(document.documentElement.lang === 'en' ? `Character "${text[i]}" is not valid Latin-1.` : `El caracter "${text[i]}" no es válido en Latin1.`);
         arr[i] = code;
       }
       bytes = arr;
@@ -189,7 +189,7 @@
     if (encSelect.value === 'utf-8') return new TextDecoder('utf-8').decode(bytes);
     if (encSelect.value === 'ascii') {
       for (const byte of bytes) {
-        if (byte > 127) throw new Error('El array de bytes contiene valores fuera del rango ASCII.');
+        if (byte > 127) throw new Error(document.documentElement.lang === 'en' ? 'The byte array contains values outside the ASCII range.' : 'El array de bytes contiene valores fuera del rango ASCII.');
       }
     }
     return String.fromCharCode(...bytes);
@@ -206,7 +206,7 @@
       updateOutputCount();
       setMode('encoding');
     } catch (e) {
-      showError(e instanceof Error ? e.message : 'Error inesperado.');
+      showError(e instanceof Error ? e.message : (document.documentElement.lang === 'en' ? 'Unexpected error.' : 'Error inesperado.'));
     }
   });
 
@@ -216,10 +216,10 @@
     if (!text) return;
     if (urlEncChk.checked) {
       try { text = decodeURIComponent(text); }
-      catch { showError('Error: la entrada no es una URL válida.'); return; }
+      catch { showError(document.documentElement.lang === 'en' ? 'Error: the input is not a valid URL.' : 'Error: la entrada no es una URL válida.'); return; }
     }
     if (/[^A-Za-z0-9\+\/=\-_]/.test(text)) {
-      showError('Error: la entrada contiene caracteres inválidos para Base64 o Base64 URL-Safe.');
+      showError(document.documentElement.lang === 'en' ? 'Error: the input contains invalid characters for Base64 or Base64 URL-Safe.' : 'Error: la entrada contiene caracteres inválidos para Base64 o Base64 URL-Safe.'); 
       return;
     }
     try {
@@ -229,7 +229,9 @@
       updateOutputCount();
       setMode('decoding');
     } catch {
-      showError('Error: no se pudo decodificar. Revisa la cadena o el padding.');
+      showError(document.documentElement.lang === 'en'
+        ? 'Error: the value could not be decoded. Check the string or padding.'
+        : 'Error: no se pudo decodificar. Revisá la cadena o el padding.');
     }
   });
 
@@ -244,7 +246,7 @@
     if (!output.value) return;
     navigator.clipboard.writeText(output.value).then(() => {
       const orig = copyBtn.innerHTML;
-      copyBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ¡Copiado!`;
+      copyBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ${document.documentElement.lang === 'en' ? 'Copied!' : '¡Copiado!'}`;
       copyBtn.classList.add('!text-emerald-400');
       setTimeout(() => { copyBtn.innerHTML = orig; copyBtn.classList.remove('!text-emerald-400'); }, 2000);
     });

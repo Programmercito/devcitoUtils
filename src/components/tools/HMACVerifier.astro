@@ -9,17 +9,17 @@
         <div class="space-y-4">
             <div>
                 <label for="hmac-payload" class="tool-label">Payload (Mensaje)</label>
-                <textarea id="hmac-payload" rows="6" class="tool-textarea" placeholder="Pega el payload o mensaje original aquí..."></textarea>
+                <textarea id="hmac-payload" rows="6" class="tool-textarea" data-i18n-placeholder="placeholder.hmacPayload" placeholder="Pegá el payload o mensaje original aquí..."></textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label for="hmac-secret" class="tool-label">Clave Secreta</label>
-                    <input type="text" id="hmac-secret" class="tool-input" placeholder="La clave secreta usada para firmar" value="clave-secreta-de-ejemplo">
+                    <input type="text" id="hmac-secret" class="tool-input" data-i18n-placeholder="placeholder.hmacSecret" placeholder="La clave secreta usada para firmar" value="clave-secreta-de-ejemplo">
                 </div>
                 <div>
                     <label for="hmac-signature" class="tool-label">Firma / Hash</label>
-                    <input type="text" id="hmac-signature" class="tool-input font-mono" placeholder="Pega una firma para verificar, o genera una nueva">
+                    <input type="text" id="hmac-signature" class="tool-input font-mono" data-i18n-placeholder="placeholder.hmacSignature" placeholder="Pegá una firma para verificar, o generá una nueva">
                 </div>
             </div>
         </div>
@@ -68,16 +68,16 @@
     async function generateSignature() {
         const payload = payloadInput.value;
         const secret = secretInput.value;
-        if (!payload || !secret) { setStatus('El Payload y la Clave Secreta son necesarios para generar.', 'info'); return; }
+        if (!payload || !secret) { setStatus(document.documentElement.lang === 'en' ? 'Payload and Secret Key are required to generate a signature.' : 'El Payload y la Clave Secreta son necesarios para generar.', 'info'); return; }
         try {
             const encoder = new TextEncoder();
             const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
             const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(payload));
             const hashArray = Array.from(new Uint8Array(signatureBuffer));
             signatureInput.value = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-            setStatus('✓ Firma generada exitosamente.', 'success');
+            setStatus(document.documentElement.lang === 'en' ? '✓ Signature generated successfully.' : '✓ Firma generada exitosamente.', 'success');
         } catch (e) {
-            setStatus('Error inesperado durante la generación.', 'error');
+            setStatus(document.documentElement.lang === 'en' ? 'Unexpected error while generating the signature.' : 'Error inesperado durante la generación.', 'error');
         }
     }
 
@@ -85,16 +85,19 @@
         const payload = payloadInput.value;
         const secret = secretInput.value;
         const signature = signatureInput.value.toLowerCase().trim();
-        if (!payload || !secret || !signature) { setStatus('Todos los campos son necesarios para verificar.', 'info'); return; }
+        if (!payload || !secret || !signature) { setStatus(document.documentElement.lang === 'en' ? 'All fields are required for verification.' : 'Todos los campos son necesarios para verificar.', 'info'); return; }
         try {
             const encoder = new TextEncoder();
             const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
             const generatedBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(payload));
             const hashArray = Array.from(new Uint8Array(generatedBuffer));
             const generatedHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-            setStatus(generatedHex === signature ? '✅ Firma Válida — las firmas coinciden.' : '❌ Firma Inválida — las firmas no coinciden.', generatedHex === signature ? 'success' : 'error');
+            setStatus(generatedHex === signature
+                ? document.documentElement.lang === 'en' ? '✅ Valid Signature — signatures match.' : '✅ Firma Válida — las firmas coinciden.'
+                : document.documentElement.lang === 'en' ? '❌ Invalid Signature — signatures do not match.' : '❌ Firma Inválida — las firmas no coinciden.',
+                generatedHex === signature ? 'success' : 'error');
         } catch (e) {
-            setStatus('Error inesperado durante la verificación.', 'error');
+            setStatus(document.documentElement.lang === 'en' ? 'Unexpected error while verifying the signature.' : 'Error inesperado durante la verificación.', 'error');
         }
     }
 

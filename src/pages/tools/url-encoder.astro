@@ -9,16 +9,16 @@ import UrlEncoder from '../../components/tools/UrlEncoder.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Codificador y Decodificador de URL</h1>
-            <p class="text-lg text-gray-400 mt-2">Codifica y decodifica texto para que sea seguro en URLs.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">URL Encoder and Decoder</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Encode and decode text for URLs.</p>
         </div>
         <div class="w-full">
             <UrlEncoder />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Qué es el URL Encoding (Percent-Encoding)?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     El URL Encoding es un mecanismo para codificar información en un Uniform Resource Identifier (URI). Aunque se conoce comúnmente como URL encoding, se utiliza de manera más general dentro del conjunto principal de URIs, que incluye tanto URLs como URNs. Este proceso convierte caracteres especiales en una forma que pueda ser transmitida de manera segura a través de internet.
@@ -28,13 +28,13 @@ import UrlEncoder from '../../components/tools/UrlEncoder.astro';
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
                         <h3 class="text-xl font-bold text-blue-400 mb-3">¿Cómo funciona?</h3>
                         <p class="text-sm text-gray-400">
-                            Los caracteres que no están permitidos en una URL se reemplazan por un símbolo de porcentaje `%` seguido de su equivalente hexadecimal en el mapa de caracteres ASCII. Por ejemplo, un espacio se convierte en `%20`.
+                            Los caracteres que no están permitidos en una URL se reemplazan por un símbolo de porcentaje <code>%</code> seguido de su equivalente hexadecimal en el mapa de caracteres ASCII. Por ejemplo, un espacio se convierte en <code>%20</code>.
                         </p>
                     </div>
                     <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
                         <h3 class="text-xl font-bold text-cyan-400 mb-3">Caracteres Reservados</h3>
                         <p class="text-sm text-gray-400">
-                            Ciertos caracteres tienen un significado especial en las URLs (como `?`, `&`, `#`). Si estos caracteres forman parte de los datos (por ejemplo, en un valor de búsqueda), deben ser codificados para evitar romper la estructura de la URL.
+                            Ciertos caracteres tienen un significado especial en las URLs (como <code>?</code>, <code>&amp;</code>, <code>#</code>). Si estos caracteres forman parte de los datos (por ejemplo, en un valor de búsqueda), deben ser codificados para evitar romper la estructura de la URL.
                         </p>
                     </div>
                 </div>

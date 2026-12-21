@@ -29,35 +29,47 @@ const tools = [
     {
         title: "Codificador / Decodificador Base64",
         description: "Codifica y decodifica texto fácilmente al formato Base64.",
+        titleEn: "Base64 Encoder / Decoder",
+        descriptionEn: "Easily encode and decode text to Base64 format.",
         href: "/tools/base64",
     },
     {
         title: "Codificador / Decodificador URL",
         description: "Codifica y decodifica texto para que sea seguro en URLs.",
+        titleEn: "URL Encoder / Decoder",
+        descriptionEn: "Encode and decode text so it is safe to use in URLs.",
         href: "/tools/url-encoder",
         icon: urlIcon,
     },
     {
         title: "Conversor a Array de Bytes",
         description: "Convierte una cadena de texto a su array de bytes (Hex, Dec, Bin).",
+        titleEn: "String to Byte Array Converter",
+        descriptionEn: "Convert text into a byte array in hexadecimal, decimal, or binary.",
         href: "/tools/bytes-converter",
         icon: binaryIcon,
     },
     {
         title: "Conversor de Archivos",
         description: "Convierte entre diferentes formatos de archivos de forma rápida y segura.",
+        titleEn: "File Converter",
+        descriptionEn: "Convert between different file formats quickly and safely.",
         href: "https://converter.devcito.org",
         icon: convertIcon,
     },
     {
         title: "Conversor de Colores",
         description: "Convierte entre HEX, RGB, HSL, HSV, CMYK y sus variantes con alpha.",
+        titleEn: "Color Converter",
+        descriptionEn: "Convert between HEX, RGB, HSL, HSV, CMYK, and alpha variants.",
         href: "/tools/color-converter",
         icon: colorIcon,
     },
     {
         title: "Armonic Themes",
         description: "Generá paletas de colores accesibles y exportalas para Tailwind CSS y variables CSS.",
+        titleEn: "Armonic Themes",
+        descriptionEn: "Create accessible color palettes and export them to Tailwind CSS and CSS variables.",
         href: "https://themes.devcito.org",
         icon: colorIcon,
         isNew: true,
@@ -65,6 +77,8 @@ const tools = [
     {
         title: "Switchtool",
         description: "Gestioná versiones de Java, Node.js y otras herramientas de desarrollo en Windows.",
+        titleEn: "Switchtool",
+        descriptionEn: "Manage Java, Node.js, and other development tool versions on Windows.",
         href: "https://switch.devcito.org",
         icon: convertIcon,
         isNew: true,
@@ -72,29 +86,39 @@ const tools = [
     {
         title: "Conversor de Timestamp",
         description: "Convierte entre fechas legibles y timestamps de Unix.",
+        titleEn: "Timestamp Converter",
+        descriptionEn: "Convert between readable dates and Unix timestamps.",
         href: "/tools/timestamp-converter",
         icon: clockIcon,
     },
     {
         title: "Decodificador de JWT",
         description: "Inspecciona el contenido de tokens de autenticación (JWT).",
+        titleEn: "JWT Decoder",
+        descriptionEn: "Inspect the contents of authentication tokens (JWT).",
         href: "/tools/jwt-decoder",
         icon: jwtIcon,
     },
     {
         title: "Diferenciador de Archivos",
         description: "Compara archivos y textos en paralelo de manera 100% serverless y privada.",
+        titleEn: "File Differ",
+        descriptionEn: "Compare files and text side by side with a fully private, serverless workflow.",
         href: "https://diff.devcito.org",
         icon: diffIcon,
     },
     {
         title: "Formateador, Stringificador y Desstringificador JSON",
         description: "Formateá, minificá, stringificá, desstringificá, validá, copiá y cargá ejemplos de JSON.",
+        titleEn: "JSON Formatter, Stringifier, and Unstringifier",
+        descriptionEn: "Format, minify, stringify, unstringify, validate, copy, and load JSON examples.",
         href: "/tools/json-formatter",
     },
     {
         title: "Formateador y Minificador de SQL",
         description: "Formateá y minificá consultas SQL con soporte para múltiples dialectos y opciones de estilo.",
+        titleEn: "SQL Formatter and Minifier",
+        descriptionEn: "Format and minify SQL queries with multiple dialects and style options.",
         href: "/tools/sql-formatter",
         icon: sqlIcon,
         isNew: true,
@@ -102,24 +126,32 @@ const tools = [
     {
         title: "Generador de Códigos QR",
         description: "Crea códigos QR personalizados para enlaces, textos y Wi-Fi al instante.",
+        titleEn: "QR Code Generator",
+        descriptionEn: "Create custom QR codes for links, text, and Wi-Fi instantly.",
         href: "https://qr.devcito.org",
         icon: qrIcon,
     },
     {
         title: "Generador de Hashes (SHA)",
         description: "Calcula la huella digital de un texto con algoritmos seguros.",
+        titleEn: "Hash Generator (SHA)",
+        descriptionEn: "Calculate a text fingerprint using secure algorithms.",
         href: "/tools/hash-generator",
         icon: fingerprintIcon,
     },
     {
         title: "Generador de Llaves SSH",
         description: "Genera pares de llaves RSA para SSH usando entropía real del movimiento de tu mouse.",
+        titleEn: "SSH Key Generator",
+        descriptionEn: "Generate RSA SSH key pairs using real entropy from mouse movement.",
         href: "/tools/ssh-keygen",
         icon: sshIcon,
     },
     {
         title: "Generador de TypeScript desde JSON",
         description: "Convertí JSON en interfaces o types de TypeScript con detección de fechas, opcionales y resaltado de sintaxis.",
+        titleEn: "JSON to TypeScript Generator",
+        descriptionEn: "Convert JSON into TypeScript interfaces or types with date detection, optional fields, and syntax highlighting.",
         href: "/tools/json-to-typescript",
         icon: tsIcon,
         isNew: true,
@@ -127,6 +159,8 @@ const tools = [
     {
         title: "Generador de UUID / GUID",
         description: "Generá UUIDs v4, v7, v1, nil y max en todos los formatos: estándar, Base64, Base62, URN, C# Guid y más.",
+        titleEn: "UUID / GUID Generator",
+        descriptionEn: "Generate v4, v7, v1, nil, and max UUIDs in standard, Base64, Base62, URN, C# Guid, and other formats.",
         href: "/tools/uuid-generator",
         icon: uuidIcon,
         isNew: true,
@@ -134,6 +168,8 @@ const tools = [
     {
         title: "Generador de .gitignore",
         description: "Armá archivos .gitignore completos para cualquier stack: lenguajes, frameworks, editores y herramientas cloud.",
+        titleEn: ".gitignore Generator",
+        descriptionEn: "Build complete .gitignore files for languages, frameworks, editors, and cloud tools.",
         href: "/tools/gitignore-generator",
         icon: gitignoreIcon,
         isNew: true,
@@ -141,36 +177,48 @@ const tools = [
     {
         title: "Previsualizador de Markdown",
         description: "Escribe Markdown y ve el resultado en HTML en tiempo real.",
+        titleEn: "Markdown Previewer",
+        descriptionEn: "Write Markdown and see the HTML result in real time.",
         href: "/tools/markdown-previewer",
         icon: markdownIcon,
     },
     {
         title: "Reescritor de Texto con IA",
         description: "Mejora o reformula textos utilizando un prompt personalizado.",
+        titleEn: "AI Text Rewriter",
+        descriptionEn: "Improve or rephrase text using a custom prompt.",
         href: "/tools/ai-rewriter",
         icon: aiIcon,
     },
     {
         title: "Transformador de Texto",
         description: "Transforma texto entre camelCase, snake_case, kebab-case, CONSTANT_CASE y más.",
+        titleEn: "Text Transformer",
+        descriptionEn: "Transform text between camelCase, snake_case, kebab-case, CONSTANT_CASE, and more.",
         href: "/tools/text-transformer",
         icon: textTransformIcon,
     },
     {
         title: "Verificador de Firma HMAC",
         description: "Valida una firma HMAC-SHA256 con una clave secreta.",
+        titleEn: "HMAC Signature Verifier",
+        descriptionEn: "Validate an HMAC-SHA256 signature with a secret key.",
         href: "/tools/hmac-verifier",
         icon: shieldIcon,
     },
     {
         title: "Contador de Texto",
         description: "Cuenta caracteres, palabras, líneas y tamaño en bytes.",
+        titleEn: "Text Counter",
+        descriptionEn: "Count characters, words, lines, and byte size.",
         href: "/tools/text-counter",
         icon: textIcon,
     },
     {
         title: "Sanitizador de Texto",
         description: "Eliminá caracteres de control, bytes nulos, espacios de ancho cero y escapá para JSON, HTML o URL.",
+        titleEn: "Text Sanitizer",
+        descriptionEn: "Remove control characters, null bytes, zero-width spaces, and escape text for JSON, HTML, or URLs.",
         href: "/tools/text-sanitizer",
         icon: sanitizerIcon,
         isNew: true,
@@ -266,24 +314,24 @@ const itemListSchema = {
   <section class="hero-section relative min-h-[85svh] flex flex-col items-center justify-center overflow-hidden py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
       <div class="text-center flex flex-col items-center justify-center">
-        <div class="hero-eyebrow"><span></span> TU ESPACIO PARA CREAR</div>
+         <div class="hero-eyebrow"><span></span> <span data-i18n="home.eyebrow">TU ESPACIO PARA CREAR</span></div>
         <h1 class="hero-title text-6xl sm:text-8xl md:text-9xl font-black mb-6 md:mb-10 tracking-tighter leading-none">
           <span class="shimmer-text">DevcitoUtils</span>
         </h1>
         
         <p class="max-w-2xl mx-auto text-base sm:text-xl md:text-2xl text-gray-400 leading-relaxed font-medium mb-10 md:mb-16">
-          Herramientas gratuitas para desarrolladores: formateadores, conversores y generadores <span class="text-white">rápidos</span> y <span class="text-white">privados</span>.
+           <span data-i18n="home.description">Herramientas gratuitas para desarrolladores: formateadores, conversores y generadores rápidos y privados.</span>
         </p>
 
         <div class="flex justify-center w-full sm:w-auto px-4">
           <a href="#tools" class="hero-cta group relative inline-flex items-center justify-center gap-4 px-12 py-6 font-black rounded-2xl transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto text-lg">
-            Ver Herramientas
+             <span data-i18n="home.cta">Ver herramientas</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform group-hover:translate-y-1" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
           </a>
         </div>
-        <p class="hero-caption">HECHO PARA DESARROLLADORES <span>✦</span> SIEMPRE A MANO</p>
+         <p class="hero-caption" data-i18n="home.caption">HECHO PARA DESARROLLADORES ✦ SIEMPRE A MANO</p>
       </div>
     </div>
 
@@ -297,10 +345,10 @@ const itemListSchema = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
         <div>
-          <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-4">Catálogo de Herramientas</h2>
-          <p class="text-gray-500 font-medium max-w-xl">
-            Todo lo que necesitas en un solo lugar. Sin configuraciones, sin registros, solo utilidad pura.
-          </p>
+           <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-4" data-i18n="home.catalog">Catálogo de herramientas</h2>
+           <p class="text-gray-500 font-medium max-w-xl" data-i18n="home.catalogDescription">
+             Todo lo que necesitas en un solo lugar. Sin configuraciones, sin registros, solo utilidad pura.
+           </p>
         </div>
         <div class="flex items-center gap-4 bg-white/5 border border-white/10 px-5 py-3 rounded-2xl backdrop-blur-md">
           <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
@@ -311,9 +359,9 @@ const itemListSchema = {
       <div class="search-panel rounded-3xl p-5 sm:p-8 mb-10">
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300 mb-2">Tu próxima herramienta</p>
-            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Encontrá lo que necesitás</h3>
-            <p class="text-sm text-slate-400 mt-2">Buscá por nombre, función o tecnología.</p>
+             <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300 mb-2" data-i18n="home.searchEyebrow">Tu próxima herramienta</p>
+             <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight" data-i18n="home.searchTitle">Encontrá lo que necesitás</h3>
+             <p class="text-sm text-slate-400 mt-2" data-i18n="home.searchDescription">Buscá por nombre, función o tecnología.</p>
           </div>
           <p id="search-status" role="status" aria-live="polite" aria-atomic="true" class="text-sm font-medium text-slate-300">{tools.length} herramientas disponibles</p>
         </div>
@@ -323,13 +371,13 @@ const itemListSchema = {
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <label for="tool-search" class="sr-only">Buscar herramientas</label>
-          <input type="search" id="tool-search" placeholder="Probá con JSON, texto o códigos QR..." autocomplete="off" aria-controls="tools-grid" class="flex-1 bg-transparent text-white text-base placeholder:text-slate-500 outline-none min-w-0 py-4" />
+           <input type="search" id="tool-search" data-i18n-placeholder="home.searchPlaceholder" placeholder="Probá con JSON, texto o códigos QR..." autocomplete="off" aria-controls="tools-grid" class="flex-1 bg-transparent text-white text-base placeholder:text-slate-500 outline-none min-w-0 py-4" />
           <button type="button" id="clear-search" hidden class="shrink-0 rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-            Limpiar <span class="sr-only">búsqueda</span>
+             <span data-i18n="home.clear">Limpiar</span> <span class="sr-only">búsqueda</span>
           </button>
         </div>
         <div id="search-suggestions" hidden class="mt-5 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-medium text-slate-400 mr-1">Explorá:</span>
+           <span class="text-xs font-medium text-slate-400 mr-1" data-i18n="home.explore">Explorá:</span>
           {['JSON', 'Texto', 'Base64', 'QR'].map((term) => (
             <button type="button" data-search-term={term} class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{term}</button>
           ))}
@@ -342,17 +390,25 @@ const itemListSchema = {
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
-        <h3 class="text-lg font-bold text-white">No encontramos herramientas</h3>
-        <p class="mt-2 text-sm text-slate-400">Probá con otras palabras o limpiá la búsqueda para ver todo el catálogo.</p>
+         <h3 class="text-lg font-bold text-white" data-i18n="home.noResults">No encontramos herramientas</h3>
+         <p class="mt-2 text-sm text-slate-400" data-i18n="home.noResultsDescription">Probá con otras palabras o limpiá la búsqueda para ver todo el catálogo.</p>
         <button type="button" id="reset-search" class="mt-5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-bold text-cyan-200 hover:bg-cyan-400/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-          Ver todas las herramientas
+           <span data-i18n="home.showAll">Ver todas las herramientas</span>
         </button>
       </div>
 
       <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {tools.map((tool, index) => (
-          <div class="tool-card-wrapper h-full" style={`--card-index: ${index}`} data-title={tool.title} data-description={tool.description} data-href={tool.href}>
-            <ToolCard {...tool} />
+         {tools.map((tool, index) => (
+          <div
+            class="tool-card-wrapper h-full"
+            style={`--card-index: ${index}`}
+            data-title={tool.title}
+            data-title-en={tool.titleEn}
+            data-description={tool.description}
+            data-description-en={tool.descriptionEn}
+            data-href={tool.href}
+          >
+             <ToolCard {...tool} />
           </div>
         ))}
       </div>
@@ -362,20 +418,19 @@ const itemListSchema = {
   <!-- Footer -->
   <footer class="py-20 border-t border-white/5 relative overflow-hidden text-center">
     <div class="max-w-4xl mx-auto px-4 relative z-10">
-      <p class="text-gray-400 leading-relaxed mb-10 max-w-lg mx-auto">
-        Diseñado para la velocidad. Construido para la privacidad. <br/>
-        Tus datos nunca salen de tu máquina.
+       <p class="text-gray-400 leading-relaxed mb-10 max-w-lg mx-auto">
+         <span data-i18n="footer.privacy">Diseñado para la velocidad. Construido para la privacidad.<br/>Tus datos nunca salen de tu máquina.</span>
       </p>
       <div class="flex items-center justify-center gap-8">
         <a href="https://devcito.org" target="_blank" class="text-sm font-bold text-gray-500 hover:text-white transition-colors uppercase tracking-widest">Website</a>
         <div class="w-1 h-1 rounded-full bg-gray-800"></div>
         <a href="https://github.com/programmercito" target="_blank" class="text-sm font-bold text-gray-500 hover:text-white transition-colors uppercase tracking-widest">GitHub</a>
       </div>
-      <p class="mt-8 text-sm text-gray-500 font-medium">
-        Hecho con ❤️ por <a href="https://devcito.org" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">Devcito</a>
+       <p class="mt-8 text-sm text-gray-500 font-medium">
+         <span data-i18n="footer.madeBy">Hecho con ❤️ por</span> <a href="https://devcito.org" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">Devcito</a>
       </p>
       <p class="mt-4 text-xs font-bold text-gray-700 uppercase tracking-widest">
-        &copy; {new Date().getFullYear()} Devcito Utils. All rights reserved.
+         <span data-i18n="footer.rights">&copy; {new Date().getFullYear()} Devcito Utils. Todos los derechos reservados.</span>
       </p>
     </div>
     
@@ -398,9 +453,15 @@ const itemListSchema = {
 
   function updateSearch() {
     const term = searchInput.value;
+    const isEnglish = document.documentElement.lang === 'en';
     let visible = 0;
     wrappers.forEach((wrapper) => {
-      const match = matchesSearch(term, wrapper.dataset.title ?? '', wrapper.dataset.description ?? '', wrapper.dataset.href ?? '');
+      const match = matchesSearch(
+        term,
+        isEnglish ? wrapper.dataset.titleEn ?? '' : wrapper.dataset.title ?? '',
+        isEnglish ? wrapper.dataset.descriptionEn ?? '' : wrapper.dataset.description ?? '',
+        wrapper.dataset.href ?? '',
+      );
       wrapper.hidden = !match;
       if (match) visible++;
     });
@@ -408,8 +469,12 @@ const itemListSchema = {
     clearButton.hidden = !term;
     noResults.hidden = visible > 0;
     status.textContent = term.trim()
-      ? `${visible} ${visible === 1 ? 'herramienta encontrada' : 'herramientas encontradas'}`
-      : `${wrappers.length} herramientas disponibles`;
+      ? isEnglish
+        ? `${visible} ${visible === 1 ? 'tool found' : 'tools found'}`
+        : `${visible} ${visible === 1 ? 'herramienta encontrada' : 'herramientas encontradas'}`
+      : isEnglish
+        ? `${wrappers.length} tools available`
+        : `${wrappers.length} herramientas disponibles`;
   }
 
   function clearSearch() {
@@ -429,6 +494,7 @@ const itemListSchema = {
     updateSearch();
     searchInput.focus();
   });
+  window.addEventListener('devcito-language-change', updateSearch);
   updateSearch();
 </script>
 </Layout>

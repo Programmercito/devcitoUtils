@@ -10,16 +10,16 @@ import TextSanitizer from '../../components/tools/TextSanitizer.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Sanitizador de Texto</h1>
-            <p class="text-lg text-gray-400 mt-2">Pegá texto sucio, aplicá reglas de limpieza y obtené un resultado seguro con un registro de lo detectado.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">Text Sanitizer</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Remove invisible characters, controls, and special sequences.</p>
         </div>
         <div class="w-full">
             <TextSanitizer />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Cómo funciona?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     El sanitizador procesa el texto completamente en tu navegador. Primero aplica los limpiadores que elijas en un orden fijo, y luego el modo de escape seleccionado. Cada transformación que produzca cambios se registra con la cantidad de caracteres afectados y un ejemplo representativo.

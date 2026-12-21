@@ -30,6 +30,17 @@ test('canonical URLs use the configured origin and exclude query strings and fra
   assert.equal(canonicalUrl(site, '/'), site.href);
 });
 
+test('every tool has a complete English explanation', () => {
+  const slugs = readdirSync(resolve('src', 'pages', 'tools'))
+    .filter((name) => name.endsWith('.astro'))
+    .map((name) => name.slice(0, -'.astro'.length));
+  const english = readFileSync(resolve('src', 'i18n', 'tool-content-en.ts'), 'utf8');
+  for (const slug of slugs) {
+    const keyPattern = new RegExp(`(?:['"])?${slug}(?:['"])?\\s*:`, 'g');
+    assert.match(english, keyPattern, `Missing English explanation: ${slug}`);
+  }
+});
+
 test('sitemap, robots and deployment files cover the generated pages', () => {
   const slugs = readdirSync(resolve('src', 'pages', 'tools'))
     .filter((name) => name.endsWith('.astro'))
@@ -64,7 +75,7 @@ test('every page emits consistent metadata and valid structured data', () => {
     assert.ok(title, `Missing title: ${page}`);
     assert.ok(description, `Missing description: ${page}`);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `Expected one H1: ${page}`);
-    assert.match(html, /<html lang="es"/, page);
+    assert.match(html, /<html lang="en"/, page);
     assert.match(html, /<meta name="robots" content="index, follow">/, page);
     titles.add(title);
     descriptions.add(description);

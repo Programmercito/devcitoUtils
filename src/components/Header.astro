@@ -2,8 +2,8 @@
 const { currentPath } = Astro.props;
 
 const navLinks = [
-    { href: "/", text: "Inicio" },
-    { href: "/#tools", text: "Herramientas" },
+    { href: "/", text: "Home", key: "nav.home" },
+    { href: "/#tools", text: "Tools", key: "nav.tools" },
     { href: "https://devcito.org", text: "Devcito", external: true },
 ]
 ---
@@ -32,7 +32,7 @@ const navLinks = [
                         <a href={link.href} 
                            target={link.external ? "_blank" : undefined}
                            class="relative px-5 py-2 text-sm font-bold text-gray-400 hover:text-white transition-all duration-300 rounded-xl hover:bg-white/5">
-                            {link.text}
+                            <span data-i18n={link.key}>{link.text}</span>
                             {currentPath === link.href && (
                                 <span class="absolute bottom-1 left-5 right-5 h-px bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]"></span>
                             )}
@@ -41,7 +41,11 @@ const navLinks = [
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
+             <div class="flex items-center gap-2">
+                <button type="button" id="language-toggle" class="language-toggle" aria-label="Cambiar idioma" title="Cambiar idioma">
+                    <span aria-hidden="true">文</span>
+                    <span id="language-label">EN</span>
+                </button>
                 <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">
                     <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
                     <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
@@ -68,7 +72,7 @@ const navLinks = [
                 <a href={link.href} 
                    target={link.external ? "_blank" : undefined}
                    class="block px-5 py-4 rounded-2xl text-base font-bold text-gray-400 hover:text-white hover:bg-white/5 transition-all">
-                    {link.text}
+                     <span data-i18n={link.key}>{link.text}</span>
                 </a>
             ))}
         </div>
@@ -86,13 +90,139 @@ const navLinks = [
 </style>
 
 <script>
+    import { pageContentTranslations, pageTranslations, translations, type SupportedLanguage } from '../i18n/translations';
+
     const btn = document.getElementById('mobile-menu-button');
     const menu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('menu-icon-open');
     const iconClose = document.getElementById('menu-icon-close');
     const themeToggle = document.getElementById('theme-toggle');
+    const languageToggle = document.getElementById('language-toggle');
+    const languageLabel = document.getElementById('language-label');
     const themeLabel = themeToggle?.querySelector('.theme-label');
     const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+    function getLanguage(): SupportedLanguage {
+        try {
+            const requested = new URLSearchParams(window.location.search).get('lang');
+            if (requested === 'es' || requested === 'en') return requested;
+            const saved = localStorage.getItem('devcito-language');
+            if (saved === 'es' || saved === 'en') return saved;
+        } catch (error) {
+            console.warn('No se pudo leer la preferencia de idioma.', error);
+        }
+        return 'en';
+    }
+
+    function applyToolTranslations(language: SupportedLanguage) {
+        const dictionary = translations[language];
+        const setLabel = (element: HTMLElement, value: string) => {
+            const textNode = Array.from(element.childNodes).find(
+                (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+            );
+            if (textNode) {
+                textNode.textContent = ` ${value}`;
+            } else if (element.children.length === 0) {
+                element.textContent = value;
+            } else {
+                element.append(document.createTextNode(` ${value}`));
+            }
+        };
+        document.querySelectorAll<HTMLElement>('[id]').forEach((element) => {
+            const prefix = element.tagName === 'BUTTON' ? 'tool.button' : 'tool.status';
+            const key = `${prefix}.${element.id}`;
+            if (dictionary[key]) setLabel(element, dictionary[key]);
+        });
+        document.querySelectorAll<HTMLLabelElement>('label[for]').forEach((element) => {
+            const key = `tool.label.${element.htmlFor}`;
+            if (dictionary[key]) element.textContent = dictionary[key];
+        });
+        document.querySelectorAll<HTMLOptionElement>('select[id] option').forEach((element) => {
+            const select = element.closest('select');
+            const key = `tool.option.${select?.id}.${element.value}`;
+            if (dictionary[key]) element.textContent = dictionary[key];
+        });
+        document.querySelectorAll<HTMLElement>('[data-title-es][data-title-en]').forEach((element) => {
+            const title = language === 'en' ? element.dataset.titleEn : element.dataset.titleEs;
+            if (!title) return;
+            const external = element.dataset.external === 'true';
+            element.setAttribute(
+                'aria-label',
+                `${title}${external ? language === 'en' ? ' (opens in a new tab)' : ' (abre en una nueva pestaña)' : ''}`,
+            );
+        });
+    }
+
+    function applyPageTranslations(language: SupportedLanguage) {
+        const slug = window.location.pathname.split('/').filter(Boolean).pop();
+        if (!slug || !pageTranslations[language][slug]) return;
+        const page = pageTranslations[language][slug];
+        const heading = document.querySelector<HTMLElement>('main h1');
+        if (heading) {
+            heading.dataset.originalText ??= heading.textContent ?? '';
+            heading.textContent = page.title;
+        }
+        const breadcrumbPageName = document.getElementById('breadcrumb-page-name');
+        if (breadcrumbPageName) breadcrumbPageName.textContent = page.title;
+        const breadcrumb = document.querySelector<HTMLElement>('nav[aria-label="Ruta de navegación"]');
+        if (breadcrumb) breadcrumb.setAttribute('aria-label', language === 'en' ? 'Breadcrumb' : 'Ruta de navegación');
+        const intro = document.querySelector<HTMLElement>('main > div.text-center > p');
+        if (intro) {
+            intro.textContent = pageContentTranslations[language]?.[slug]?.intro ?? intro.textContent;
+        }
+        const spanishSection = document.querySelector<HTMLElement>('[data-language-content="es"]')?.closest<HTMLElement>('.mt-16');
+        const englishSection = document.querySelector<HTMLElement>('body > [data-language-content="en"]');
+        if (spanishSection?.parentElement && englishSection) {
+            spanishSection.before(englishSection);
+        }
+        document.title = `${page.title} | Devcito Utils`;
+        document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', page.description);
+        document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', page.title);
+        document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', page.description);
+        document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', page.title);
+        document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', page.description);
+    }
+
+    function updateLanguage(language: SupportedLanguage) {
+        document.documentElement.lang = language;
+        document.documentElement.dataset.language = language;
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
+            const key = element.dataset.i18n;
+            if (key && translations[language][key]) element.textContent = translations[language][key];
+        });
+        document.querySelectorAll<HTMLElement>('[data-i18n-placeholder]').forEach((element) => {
+            const key = element.dataset.i18nPlaceholder;
+            if (key && translations[language][key]) element.placeholder = translations[language][key];
+        });
+        document.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach((element) => {
+            const key = element.dataset.i18nAria;
+            if (key && translations[language][key]) element.setAttribute('aria-label', translations[language][key]);
+        });
+        document.querySelectorAll<HTMLElement>('[data-i18n-title]').forEach((element) => {
+            const key = element.dataset.i18nTitle;
+            if (key && translations[language][key]) element.setAttribute('title', translations[language][key]);
+        });
+        applyToolTranslations(language);
+        applyPageTranslations(language);
+        window.dispatchEvent(new CustomEvent('devcito-language-change', { detail: language }));
+        if (languageLabel) languageLabel.textContent = language === 'es' ? 'EN' : 'ES';
+        languageToggle?.setAttribute('aria-label', language === 'es' ? 'Switch to English' : 'Cambiar a español');
+        languageToggle?.setAttribute('title', language === 'es' ? 'Switch to English' : 'Cambiar a español');
+    }
+
+    const refreshLanguage = () => updateLanguage(getLanguage());
+    updateLanguage(getLanguage());
+    window.addEventListener('DOMContentLoaded', refreshLanguage, { once: true });
+    window.addEventListener('load', refreshLanguage, { once: true });
+    document.addEventListener('astro:page-load', refreshLanguage);
+    languageToggle?.addEventListener('click', () => {
+        const language: SupportedLanguage = document.documentElement.dataset.language === 'en' ? 'es' : 'en';
+        updateLanguage(language);
+        try {
+            localStorage.setItem('devcito-language', language);
+        } catch (error) {
+            console.warn('No se pudo guardar la preferencia de idioma.', error);
+        }
+    });
 
     function updateTheme(theme: 'light' | 'dark') {
         document.documentElement.dataset.theme = theme;

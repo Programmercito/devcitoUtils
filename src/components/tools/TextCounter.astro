@@ -11,24 +11,24 @@
                     Limpiar
                 </button>
             </div>
-            <textarea id="text-input" rows="10" class="tool-textarea" placeholder="Escribe o pega tu texto aquí...">En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lantejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda.</textarea>
+            <textarea id="text-input" rows="10" class="tool-textarea" data-i18n-placeholder="placeholder.counter" placeholder="Escribí o pegá tu texto aquí...">En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lantejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda.</textarea>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div class="tool-stat-card">
-                <p class="tool-label !mb-0 text-[10px]">Caracteres</p>
+                <p class="tool-label !mb-0 text-[10px]" data-i18n="counter.characters">Caracteres</p>
                 <p id="char-count" class="text-2xl font-black text-white">0</p>
             </div>
             <div class="tool-stat-card">
-                <p class="tool-label !mb-0 text-[10px]">Palabras</p>
+                <p class="tool-label !mb-0 text-[10px]" data-i18n="counter.words">Palabras</p>
                 <p id="word-count" class="text-2xl font-black text-white">0</p>
             </div>
             <div class="tool-stat-card">
-                <p class="tool-label !mb-0 text-[10px]">Líneas</p>
+                <p class="tool-label !mb-0 text-[10px]" data-i18n="counter.lines">Líneas</p>
                 <p id="line-count" class="text-2xl font-black text-white">0</p>
             </div>
             <div class="tool-stat-card">
-                <p class="tool-label !mb-0 text-[10px]">Bytes</p>
+                <p class="tool-label !mb-0 text-[10px]" data-i18n="counter.bytes">Bytes</p>
                 <p id="byte-count" class="text-2xl font-black text-white">0</p>
             </div>
         </div>
@@ -45,17 +45,19 @@
 
     function updateCounts() {
         const text = input.value;
-        charCount.textContent = text.length.toLocaleString('es-ES');
+        const locale = document.documentElement.lang === 'en' ? 'en-US' : 'es-ES';
+        charCount.textContent = text.length.toLocaleString(locale);
         const words = text.trim().split(/\s+/).filter(Boolean);
-        wordCount.textContent = text.trim() === '' ? '0' : words.length.toLocaleString('es-ES');
-        lineCount.textContent = text === '' ? '0' : text.split('\n').length.toLocaleString('es-ES');
-        byteCount.textContent = new TextEncoder().encode(text).length.toLocaleString('es-ES');
+        wordCount.textContent = text.trim() === '' ? '0' : words.length.toLocaleString(locale);
+        lineCount.textContent = text === '' ? '0' : text.split('\n').length.toLocaleString(locale);
+        byteCount.textContent = new TextEncoder().encode(text).length.toLocaleString(locale);
     }
 
     input.addEventListener('input', updateCounts);
     
     clearBtn?.addEventListener('click', () => {
         input.value = '';
+        window.addEventListener('devcito-language-change', updateCounts);
         updateCounts();
         input.focus();
     });

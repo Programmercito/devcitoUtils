@@ -9,16 +9,16 @@ import TextTransformer from '../../components/tools/TextTransformer.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Transformador de Texto</h1>
-            <p class="text-lg text-gray-400 mt-2">Convierte una entrada en múltiples formatos de caso en tiempo real.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">Text Transformer</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Transform text between different naming conventions.</p>
         </div>
         <div class="w-full">
             <TextTransformer />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Cómo funciona?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Escribe o pega cualquier texto y la herramienta lo tokeniza automáticamente usando espacios, signos de puntuación, guiones, barras y cambios de mayúsculas. Cada formato de salida se genera a partir de esos tokens de forma pura y predecible.

@@ -9,16 +9,16 @@ import JWTDecoder from '../../components/tools/JWTDecoder.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Decodificador de JWT</h1>
-            <p class="text-lg text-gray-400 mt-2">Pega un JSON Web Token para inspeccionar su contenido al instante.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">JWT Decoder</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Inspect JWT headers and payloads without sending them to a server.</p>
         </div>
         <div class="w-full">
             <JWTDecoder />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Qué es un JSON Web Token (JWT)?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Un JWT es un estándar abierto (RFC 7519) que define una forma compacta y autónoma de transmitir información de forma segura entre las partes como un objeto JSON. Esta información puede ser verificada y confiable porque está firmada digitalmente. Los JWT se utilizan principalmente para autenticación y el intercambio de información en aplicaciones web modernas.
@@ -41,7 +41,7 @@ import JWTDecoder from '../../components/tools/JWTDecoder.astro';
 
                 <h3 class="text-2xl font-bold text-white mb-4">Seguridad y Privacidad</h3>
                 <p class="text-gray-300 mb-6">
-                    A diferencia de otros decodificadores online, **Devcito Utils** procesa tu token íntegramente en el cliente. Tu token nunca viaja por la red hacia nuestros servidores. Esto es crucial ya que los JWT a menudo contienen información sensible o credenciales de sesión que no deberían ser compartidas con terceros.
+                    A diferencia de otros decodificadores online, <strong>Devcito Utils</strong> procesa tu token íntegramente en el cliente. Tu token nunca viaja por la red hacia nuestros servidores. Esto es crucial ya que los JWT a menudo contienen información sensible o credenciales de sesión que no deberían ser compartidas con terceros.
                 </p>
 
                 <h3 class="text-2xl font-bold text-white mb-4">Preguntas Frecuentes</h3>

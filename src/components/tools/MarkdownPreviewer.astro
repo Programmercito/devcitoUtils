@@ -28,7 +28,7 @@
         
         <div class="flex-grow grid grid-cols-1 md:grid-cols-2 overflow-hidden">
             <div class="border-r border-white/5 flex flex-col">
-                <textarea id="markdown-input" class="w-full h-full p-6 resize-none outline-none bg-transparent text-gray-100 font-mono text-sm leading-relaxed" placeholder="Escribe Markdown aquí..."></textarea>
+                <textarea id="markdown-input" class="w-full h-full p-6 resize-none outline-none bg-transparent text-gray-100 font-mono text-sm leading-relaxed" data-i18n-placeholder="placeholder.markdown" placeholder="Escribí Markdown aquí..."></textarea>
             </div>
             <div class="bg-gray-950/20 flex flex-col overflow-hidden">
                 <div id="html-output" class="w-full h-full p-6 overflow-y-auto prose max-w-none"></div>
@@ -65,7 +65,9 @@
                 markdownInput.focus();
             });
 
-            const placeholder = `# ¡Bienvenido!\n\n## Título de ejemplo\n\nEscribe **Markdown** en el panel de la izquierda.\n\n- Las listas se renderizan\n- El código se resalta\n\n\`\`\`javascript\nconsole.log("Hola, Markdown!");\n\`\`\`\n`;
+            const placeholder = document.documentElement.lang === 'en'
+                ? `# Welcome!\n\n## Example title\n\nWrite **Markdown** in the left panel.\n\n- Lists are rendered\n- Code is highlighted\n\n\`\`\`javascript\nconsole.log("Hello, Markdown!");\n\`\`\`\n`
+                : `# ¡Bienvenido!\n\n## Título de ejemplo\n\nEscribí **Markdown** en el panel de la izquierda.\n\n- Las listas se renderizan\n- El código se resalta\n\n\`\`\`javascript\nconsole.log("Hola, Markdown!");\n\`\`\`\n`;
             
             markdownInput.value = placeholder;
             renderMarkdown();

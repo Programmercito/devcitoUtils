@@ -32,7 +32,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-                <label class="tool-label">Idioma</label> 
+                <label class="tool-label" data-i18n="tool.language">Idioma</label> 
                 <select id="output-language" class="tool-select">
                     <option value="es">Español</option>
                     <option value="en">Inglés</option>
@@ -41,7 +41,7 @@
             </div>
 
             <div>
-                <label class="tool-label">Tono</label>
+                <label class="tool-label" data-i18n="tool.tone">Tono</label>
                 <select id="tone" class="tool-select">    
                     <option value="as-is">Sin cambios</option>
                     <option value="more-formal">Más formal</option>
@@ -50,7 +50,7 @@
             </div>
 
             <div>
-                <label class="tool-label">Longitud</label>
+                <label class="tool-label" data-i18n="tool.length">Longitud</label>
                 <select id="length" class="tool-select">  
                     <option value="as-is">Sin cambios</option>
                     <option value="shorter">Más corto</option>
@@ -59,7 +59,7 @@
             </div>
 
             <div>
-                <label class="tool-label">Formato</label>
+                <label class="tool-label" data-i18n="tool.format">Formato</label>
                 <select id="format" class="tool-select">      
                     <option value="as-is">Sin cambios</option>
                     <option value="plain-text">Texto plano</option>
@@ -75,7 +75,7 @@
                     id="ai-input"
                     rows="6"
                     class="tool-textarea"
-                    placeholder="Pega aquí el texto que quieres reescribir..."
+                    data-i18n-placeholder="placeholder.aiInput" placeholder="Pega aquí el texto que quieres reescribir..."
                 >La inteligencia artificial está transformando el mundo del desarrollo de software a un ritmo sin precedentes, permitiendo a los ingenieros automatizar tareas repetitivas y centrarse en la resolución de problemas complejos.</textarea>
             </div>
 
@@ -86,7 +86,7 @@
                     rows="6"
                     class="tool-textarea tool-output-text border-emerald-500/20"
                     readonly
-                    placeholder="El texto reescrito aparecerá aquí..."
+                    data-i18n-placeholder="placeholder.aiOutput" placeholder="El texto reescrito aparecerá aquí..."
                 ></textarea>
             </div>
         </div>
@@ -137,14 +137,14 @@
 
     async function checkCapabilities() {
         if (!window.ai || !window.ai.rewriter) {
-            showError("API de IA no encontrada. Asegúrate de usar Chrome 127+ y tener habilitadas las funciones experimentales.");
+            showError(document.documentElement.lang === 'en' ? 'AI API not found. Make sure you are using Chrome 127+ and experimental features are enabled.' : 'API de IA no encontrada. Asegúrate de usar Chrome 127+ y tener habilitadas las funciones experimentales.');
             rewriteBtn.disabled = true;
             return false;
         }
 
         const capabilities = await window.ai.rewriter.capabilities();
         if (capabilities.available === 'no') {
-            showError("La IA no está disponible en este dispositivo.");
+            showError(document.documentElement.lang === 'en' ? 'AI is not available on this device.' : 'La IA no está disponible en este dispositivo.');
             rewriteBtn.disabled = true;
             return false;
         }
@@ -158,13 +158,15 @@
 
         try {
             rewriteBtn.disabled = true;
-            rewriteBtn.textContent = 'Procesando...';
+            rewriteBtn.textContent = document.documentElement.lang === 'en' ? 'Processing...' : 'Procesando...';
             output.value = '';
 
             const availability = await checkCapabilities();
             
             const rewriter = await window.ai.rewriter.create({
-                sharedContext: 'Eres un asistente que reescribe texto de forma profesional.',
+                sharedContext: document.documentElement.lang === 'en'
+                    ? 'You are an assistant that rewrites text professionally.'
+                    : 'Eres un asistente que reescribe texto de forma profesional.',
                 outputLanguage: outputLanguage.value,
                 tone: tone.value === 'as-is' ? undefined : tone.value,
                 length: length.value === 'as-is' ? undefined : length.value,
@@ -186,14 +188,16 @@
             
             if (downloadProgress) downloadProgress.classList.add('hidden');
         } catch (e: any) {
-            showError(`Error al reescribir: ${e.message}`);
+            showError(document.documentElement.lang === 'en'
+                ? `Error rewriting: ${e.message}`
+                : `Error al reescribir: ${e.message}`);
         } finally {
             rewriteBtn.disabled = false;
             rewriteBtn.innerHTML = `
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
-                Reescribir Texto
+                ${document.documentElement.lang === 'en' ? 'Rewrite Text' : 'Reescribir Texto'}
             `;
         }
     }

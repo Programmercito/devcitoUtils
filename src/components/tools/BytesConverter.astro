@@ -11,7 +11,7 @@
                     Limpiar
                 </button>
             </div>
-            <textarea id="string-input" rows="5" class="tool-textarea" placeholder="Escribe algo...">Astro es un framework web diseñado para la velocidad.</textarea>
+            <textarea id="string-input" rows="5" class="tool-textarea" data-i18n-placeholder="placeholder.bytesText" placeholder="Escribí algo...">Astro es un framework web diseñado para la velocidad.</textarea>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -46,7 +46,7 @@
 
         <div class="space-y-4">
             <label for="bytes-output" class="tool-label">Array de Bytes</label>
-            <textarea id="bytes-output" rows="5" class="tool-textarea text-blue-400" placeholder="Pega aquí los bytes..."></textarea>
+            <textarea id="bytes-output" rows="5" class="tool-textarea text-blue-400" data-i18n-placeholder="placeholder.bytesOutput" placeholder="Pegá aquí los bytes..."></textarea>
         </div>
 
         <div id="error-message" class="hidden tool-error flex items-center gap-3">
@@ -83,7 +83,7 @@
             const arr: number[] = [];
             for (let i = 0; i < text.length; i++) {
                 const code = text.charCodeAt(i);
-                if (code > 127) { showError(`El caracter "${text[i]}" no es ASCII válido.`); bytesOutput.value = ''; return; }
+                if (code > 127) { showError(document.documentElement.lang === 'en' ? `Character "${text[i]}" is not valid ASCII.` : `El caracter "${text[i]}" no es ASCII válido.`); bytesOutput.value = ''; return; }
                 arr.push(code);
             }
             byteArray = arr;
@@ -91,7 +91,7 @@
             const arr: number[] = [];
             for (let i = 0; i < text.length; i++) {
                 const code = text.charCodeAt(i);
-                if (code > 255) { showError(`El caracter "${text[i]}" no es válido en Latin1.`); bytesOutput.value = ''; return; }
+                if (code > 255) { showError(document.documentElement.lang === 'en' ? `Character "${text[i]}" is not valid Latin-1.` : `El caracter "${text[i]}" no es válido en Latin1.`); bytesOutput.value = ''; return; }
                 arr.push(code);
             }
             byteArray = arr;
@@ -116,7 +116,7 @@
         for (const part of parts) {
             if (!part) continue;
             const number = parseInt(part, radix);
-            if (isNaN(number)) { showError(`"${part}" no es un número ${formatSelect.value} válido.`); stringInput.value = ''; return; }
+            if (isNaN(number)) { showError(document.documentElement.lang === 'en' ? `"${part}" is not a valid ${formatSelect.value} number.` : `"${part}" no es un número ${formatSelect.value} válido.`); stringInput.value = ''; return; }
             numbers.push(number);
         }
         try {
@@ -124,7 +124,9 @@
             const decoderEncoding = encodingSelect.value === 'latin1' ? 'iso-8859-1' : encodingSelect.value;
             stringInput.value = new TextDecoder(decoderEncoding, { fatal: true }).decode(byteArray);
         } catch (e) {
-            showError('El array de bytes no se pudo decodificar con el formato seleccionado.');
+            showError(document.documentElement.lang === 'en'
+                ? 'The byte array could not be decoded with the selected format.'
+                : 'El array de bytes no se pudo decodificar con el formato seleccionado.');
             stringInput.value = '';
         }
     }

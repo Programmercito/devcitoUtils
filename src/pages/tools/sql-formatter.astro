@@ -10,16 +10,16 @@ import SqlFormatter from '../../components/tools/SqlFormatter.astro';
 >
     <main class="flex-grow flex flex-col items-center p-4 sm:p-6 md:p-8">
         <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl font-bold text-white">Formateador y Minificador de SQL</h1>
-            <p class="text-lg text-gray-400 mt-2">Pegá tu consulta SQL, elegí el dialecto y las opciones de formato, y obtené el resultado listo para copiar.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white">SQL Formatter and Minifier</h1>
+            <p class="text-lg text-gray-400 mt-2" data-i18n-page-intro>Format and minify SQL with support for multiple dialects.</p>
         </div>
         <div class="w-full">
             <SqlFormatter />
         </div>
 
         <!-- SEO Content Section -->
-        <div class="mt-16 w-full max-w-5xl">
-            <div class="tool-panel prose prose-invert max-w-none">
+        <div class="mt-16 w-full max-w-5xl" data-language-content="es">
+            <div class="tool-panel prose prose-invert max-w-none" data-language-content="es">
                 <h2 class="text-3xl font-black text-white mb-6">¿Por qué usar un formateador SQL?</h2>
                 <p class="text-gray-300 leading-relaxed mb-6">
                     Las consultas SQL bien formateadas son más fáciles de leer, depurar y compartir con tu equipo. Ya sea que recibas SQL minificado en una sola línea o necesites estandarizar el estilo de tu código, nuestro formateador te permite aplicar reglas claras de indentación y mayúsculas/minúsculas en segundos.

@@ -382,7 +382,7 @@
         if (!value) return;
         navigator.clipboard.writeText(value).then(() => {
             const orig = copyBtn.innerHTML;
-            copyBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Copiado`;
+            copyBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> ${document.documentElement.lang === 'en' ? 'Copied' : 'Copiado'}`;
             copyBtn.classList.add('!text-emerald-300');
             setTimeout(() => { copyBtn.innerHTML = orig; copyBtn.classList.remove('!text-emerald-300'); }, 2000);
         });
