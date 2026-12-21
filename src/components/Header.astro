@@ -180,6 +180,8 @@ const navLinks = [
         document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', page.description);
         document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', page.title);
         document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', page.description);
+        document.querySelector<HTMLMetaElement>('meta[name="content-language"]')?.setAttribute('content', language);
+        document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')?.setAttribute('content', language === 'en' ? 'en_US' : 'es_ES');
     }
 
     function updateLanguage(language: SupportedLanguage) {

@@ -19,14 +19,20 @@ const {
 
 if (!Astro.site) throw new Error('Astro site is required for SEO metadata.');
 const canonicalUrl = getCanonicalUrl(Astro.site, Astro.url.pathname);
-const englishUrl = `${canonicalUrl}?lang=en`;
+const spanishUrl = `${canonicalUrl}?lang=es`;
 const homeUrl = getCanonicalUrl(Astro.site, '/');
 const image = new URL('/social-card.png', Astro.site).href;
 const isToolPage = Astro.url.pathname.startsWith('/tools/');
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
 const englishPage = isToolPage && slug ? pageTranslations.en[slug] : undefined;
-const initialTitle = englishPage ? `${englishPage.title} | Devcito Utils` : title;
-const initialDescription = englishPage?.description ?? description;
+const initialTitle = englishPage
+  ? `${englishPage.title} | Devcito Utils`
+  : isToolPage
+    ? title
+    : 'Developer Tools Online | Devcito Utils';
+const initialDescription = englishPage?.description ?? (
+  isToolPage ? description : 'Free developer tools: format JSON and SQL, generate UUIDs and hashes, convert Base64, and more. Fast and private in your browser.'
+);
 const pageName = initialTitle.replace(/\s*\|\s*Devcito Utils$/, '');
 const englishExplanationBlocks = isToolPage && slug
   ? (fullEnglishToolContentBlocks[slug]
@@ -34,15 +40,15 @@ const englishExplanationBlocks = isToolPage && slug
   : [];
 const seoKeywords = keywords ?? [
   pageName,
-  'herramientas online para desarrolladores',
-  'utilidades de desarrollo web',
-  'herramientas gratuitas y privadas',
+  'online developer tools',
+  'developer utilities',
+  'free and private tools',
 ].join(', ');
 const breadcrumbItems = [
   {
     "@type": "ListItem",
     position: 1,
-    name: "Inicio",
+    name: "Home",
     item: homeUrl,
   },
 ];
@@ -62,8 +68,8 @@ const graph = [
     "@id": `${homeUrl}#website`,
     name: "Devcito Utils",
     url: homeUrl,
-    description: "Herramientas online gratuitas, rápidas y privadas para desarrolladores.",
-    inLanguage: ["es", "en"],
+    description: "Free, fast, and private online developer tools.",
+    inLanguage: "en",
     publisher: { "@id": `${homeUrl}#organization` },
   },
   {
@@ -163,9 +169,10 @@ const jsonLd = JSON.stringify({
         <meta name="keywords" content={seoKeywords} />
         <meta name="author" content="Devcito Utils" />
         <meta name="theme-color" content="#030712" />
+        <meta name="content-language" content="en" />
         <link rel="canonical" href={canonicalUrl} />
-        <link rel="alternate" href={canonicalUrl} hrefLang="es" />
-        <link rel="alternate" href={englishUrl} hrefLang="en" />
+        <link rel="alternate" href={spanishUrl} hrefLang="es" />
+        <link rel="alternate" href={canonicalUrl} hrefLang="en" />
         <link rel="alternate" href={canonicalUrl} hrefLang="x-default" />
 
         <!-- Favicon -->

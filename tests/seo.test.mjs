@@ -49,6 +49,10 @@ test('sitemap, robots and deployment files cover the generated pages', () => {
   const urls = [site.href, ...slugs.map((slug) => new URL(`tools/${slug}/`, site).href)];
   const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), urls);
+  assert.match(sitemap, /<urlset[^>]*xmlns:xhtml=/);
+  assert.match(sitemap, /hreflang="es"/);
+  assert.match(sitemap, /hreflang="en"/);
+  assert.match(sitemap, /hreflang="x-default"/);
   assert.match(readFileSync(join(output, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/tools\.devcito\.org\/sitemap\.xml/);
   assert.equal(readFileSync(join(output, 'CNAME'), 'utf8').trim(), site.hostname);
   assert.ok(readFileSync(join(output, '.nojekyll')));
