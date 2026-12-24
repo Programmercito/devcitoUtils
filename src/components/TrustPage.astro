@@ -36,10 +36,10 @@ const es = lang === 'es';
     <>
       <p class="text-sm font-black uppercase tracking-[0.2em] text-cyan-300">{es ? 'Ayuda y comentarios' : 'Help and feedback'}</p>
       <h1 class="mt-4 text-4xl font-black text-white sm:text-6xl">{es ? 'Contacto y reportes' : 'Contact and reports'}</h1>
-      <p class="mt-8 text-xl leading-9 text-gray-300">{es ? 'Podés informar un error, proponer una herramienta o hacer una consulta a través del perfil público del proyecto.' : 'You can report a bug, suggest a tool, or ask a question through the project’s public profile.'}</p>
+      <p class="mt-8 text-xl leading-9 text-gray-300">{es ? 'Dado que el proyecto es abierto y gratuito, no se garantiza soporte personalizado. Podés revisar el código y, si lo deseás, publicar un issue o una propuesta en el repositorio.' : 'Because the project is open and free, personalized support is not guaranteed. You can review the code and, if you wish, publish an issue or proposal in the repository.'}</p>
       <div class="trust-content mt-12">
-        <h2>{es ? 'Canal principal' : 'Primary channel'}</h2>
-        <p>{es ? 'Visitá el perfil de GitHub de Devcito para encontrar el repositorio del proyecto y abrir un issue. No publiques claves privadas, tokens, contraseñas, datos personales ni contenido de producción.' : 'Visit the Devcito GitHub profile to find the project repository and open an issue. Do not publish private keys, tokens, passwords, personal data, or production content.'}</p>
+        <h2>{es ? 'Repositorio y canal comunitario' : 'Repository and community channel'}</h2>
+        <p>{es ? 'Visitá el perfil de GitHub de Devcito para revisar el código o abrir un issue público. No publiques claves privadas, tokens, contraseñas, datos personales ni contenido de producción. Abrir un issue no implica que vaya a recibir respuesta o solución.' : 'Visit the Devcito GitHub profile to review the code or open a public issue. Do not publish private keys, tokens, passwords, personal data, or production content. Opening an issue does not imply that it will receive a response or fix.'}</p>
         <p><a href="https://github.com/programmercito" target="_blank" rel="noopener noreferrer">{es ? 'Abrir el perfil de GitHub de Devcito' : 'Open the Devcito GitHub profile'}</a></p>
         <h2>{es ? 'Qué incluir en un reporte' : 'What to include in a report'}</h2>
         <ul>
@@ -48,8 +48,8 @@ const es = lang === 'es';
           <li>{es ? 'Opciones seleccionadas, resultado esperado y resultado recibido.' : 'Selected options, expected result, and actual result.'}</li>
           <li>{es ? 'Navegador, versión y sistema operativo si el problema depende del entorno.' : 'Browser, version, and operating system if the issue depends on the environment.'}</li>
         </ul>
-        <h2>{es ? 'Eliminación o privacidad' : 'Removal or privacy requests'}</h2>
-        <p>{es ? 'Devcito Utils no ofrece cuentas ni almacena la mayoría de las entradas de herramientas. Si una solicitud está relacionada con analíticas, cookies o contenido publicado, describí la ruta y el tipo de dato involucrado sin enviar el dato completo.' : 'Devcito Utils does not offer accounts and does not store most tool inputs. If a request concerns analytics, cookies, or published content, describe the path and data type without sending the complete data.'}</p>
+        <h2>{es ? 'Uso y privacidad' : 'Use and privacy'}</h2>
+        <p>{es ? 'Devcito Utils no ofrece cuentas ni almacena la mayoría de las entradas de herramientas. Si una consulta pública está relacionada con analíticas, cookies o contenido publicado, describí la ruta y el tipo de dato involucrado sin enviar el dato completo. El sitio se ofrece tal como está, sin garantía, y cada persona es responsable de validar sus resultados.' : 'Devcito Utils does not offer accounts and does not store most tool inputs. If a public question concerns analytics, cookies, or published content, describe the path and data type without sending the complete data. The site is provided as is, without warranty, and users are responsible for validating their own results.'}</p>
       </div>
     </>
   )}
