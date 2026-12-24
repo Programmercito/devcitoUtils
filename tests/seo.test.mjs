@@ -48,10 +48,12 @@ test('sitemap, robots and deployment files cover the generated pages', () => {
     .sort();
   const urls = [
     site.href,
+    ...['about', 'contact', 'privacy'].map((slug) => new URL(`${slug}/`, site).href),
     ...slugs.map((slug) => new URL(`tools/${slug}/`, site).href),
   ];
   const expectedSpanishUrls = [
     new URL('es/', site).href,
+    ...['about', 'contact', 'privacy'].map((slug) => new URL(`es/${slug}/`, site).href),
     ...slugs.map((slug) => new URL(`es/tools/${slug}/`, site).href),
   ];
   const sitemap = readFileSync(join(output, 'sitemap.xml'), 'utf8');
@@ -77,7 +79,15 @@ test('every page emits consistent metadata and valid structured data', () => {
   const slugs = readdirSync(resolve('src', 'pages', 'tools'))
     .filter((name) => name.endsWith('.astro'))
     .map((name) => name.slice(0, -'.astro'.length));
-  const pages = ['', 'es/', ...slugs.map((slug) => `tools/${slug}/`), ...slugs.map((slug) => `es/tools/${slug}/`)];
+  const trustPages = ['about/', 'contact/', 'privacy/'];
+  const pages = [
+    '',
+    'es/',
+    ...trustPages,
+    ...trustPages.map((page) => `es/${page}`),
+    ...slugs.map((slug) => `tools/${slug}/`),
+    ...slugs.map((slug) => `es/tools/${slug}/`),
+  ];
   const titles = new Set();
   const descriptions = new Set();
 
@@ -111,7 +121,14 @@ test('every page emits consistent metadata and valid structured data', () => {
       assert.match(html, page.startsWith('es/') ? /aria-label="Ruta de navegación"/ : /aria-label="Breadcrumb"/);
     } else {
       const prefix = page === 'es/' ? '/es/tools/' : '/tools/';
-      for (const slug of slugs) assert.ok(html.includes(`href="${prefix}${slug}/"`), `${page}: missing ${prefix}${slug}/`);
+      for (const slug of slugs) {
+        if (page === '' || page === 'es/') {
+          assert.ok(html.includes(`href="${prefix}${slug}/"`), `${page}: missing ${prefix}${slug}/`);
+        }
+      }
+      for (const path of trustPages) {
+        assert.ok(html.includes(`href="${page.startsWith('es/') ? '/es/' : '/'}${path}`), `${page}: missing trust link ${path}`);
+      }
       if (page === '') {
         for (const url of ['https://themes.devcito.org', 'https://switch.devcito.org']) {
           assert.match(html, new RegExp(`<a href="${url.replaceAll('.', '\\.')}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"`));

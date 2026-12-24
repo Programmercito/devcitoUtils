@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import HomeEditorial from '../../components/HomeEditorial.astro';
 import { pageTranslations } from '../../i18n/translations';
 
 const tools = Object.entries(pageTranslations.es).map(([slug, page]) => ({
@@ -18,14 +19,64 @@ const tools = Object.entries(pageTranslations.es).map(([slug, page]) => ({
   description="Herramientas gratuitas para desarrolladores: formateá JSON y SQL, generá UUID y hashes, convertí Base64 y más."
   keywords="herramientas para desarrolladores, utilidades online, base64, json, sql, uuid, hash, hmac, markdown"
 >
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+    .animate-float { animation: float 10s ease-in-out infinite; }
+
+    .grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+    }
+
+    .shimmer-text {
+      background: linear-gradient(
+        to right,
+        #3b82f6 20%,
+        #06b6d4 30%,
+        #8b5cf6 70%,
+        #3b82f6 80%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      to { background-position: 200% center; }
+    }
+  </style>
+
   <main id="main-content" class="relative min-h-screen">
-    <section class="relative min-h-[70svh] flex flex-col items-center justify-center py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="hero-title text-5xl sm:text-7xl md:text-8xl font-black mb-6 tracking-tighter">DevcitoUtils</h1>
-        <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-400 leading-relaxed">
-          Herramientas gratuitas para desarrolladores: formateadores, conversores y generadores rápidos y privados.
-        </p>
+    <div class="grain fixed inset-0 pointer-events-none z-50"></div>
+    <section class="hero-section relative min-h-[85svh] flex flex-col items-center justify-center overflow-hidden py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="text-center flex flex-col items-center justify-center">
+          <div class="hero-eyebrow"><span></span><span>TU ESPACIO PARA CREAR</span></div>
+          <h1 class="hero-title text-6xl sm:text-8xl md:text-9xl font-black mb-6 md:mb-10 tracking-tighter leading-none">
+            <span class="shimmer-text">DevcitoUtils</span>
+          </h1>
+          <p class="max-w-2xl mx-auto text-base sm:text-xl md:text-2xl text-gray-400 leading-relaxed font-medium mb-10 md:mb-16">
+            Herramientas gratuitas para desarrolladores: formateadores, conversores y generadores rápidos y privados.
+          </p>
+          <div class="flex justify-center w-full sm:w-auto px-4">
+            <a href="#tools" class="hero-cta group relative inline-flex items-center justify-center gap-4 px-12 py-6 font-black rounded-2xl transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto text-lg">
+              <span>Ver herramientas</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform group-hover:translate-y-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </a>
+          </div>
+          <p class="hero-caption">HECHO PARA DESARROLLADORES ✦ SIEMPRE A MANO</p>
+        </div>
       </div>
+      <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] animate-float opacity-30 -z-10"></div>
+      <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[100px] animate-float opacity-30 -z-10" style="animation-delay: -5s"></div>
     </section>
     <section id="tools" class="py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,5 +88,6 @@ const tools = Object.entries(pageTranslations.es).map(([slug, page]) => ({
         </div>
       </div>
     </section>
+    <HomeEditorial lang="es" />
   </main>
 </Layout>

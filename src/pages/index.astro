@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ToolCard from "../components/ToolCard.astro";
+import HomeEditorial from "../components/HomeEditorial.astro";
 
 const base64Icon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" /></svg>`;
 const jsonIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`;
@@ -228,21 +229,22 @@ const tools = [
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Herramientas para desarrolladores de Devcito Utils",
+  name: "Developer tools from Devcito Utils",
   numberOfItems: tools.length,
   itemListElement: tools.map((tool, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: tool.title,
+    name: tool.titleEn,
     url: tool.href.startsWith("http") ? tool.href : new URL(`${tool.href.replace(/\/+$/, '')}/`, Astro.site).href,
   })),
 };
 ---
 
 <Layout
-    title="Herramientas para Desarrolladores Online | Devcito Utils"
-    description="Herramientas gratuitas para desarrolladores: formatea JSON y SQL, genera UUID y hashes, convierte Base64 y más. Rápidas y privadas, en tu navegador."
-    keywords="herramientas desarrolladores, utilidades online, base64, json formatter, jwt decoder, uuid generator, gitignore generator, typescript json, hash sha, hmac, markdown preview, url encoder"
+    lang="en"
+    title="Developer Tools Online | Devcito Utils"
+    description="Free developer tools to format JSON and SQL, generate UUIDs and hashes, convert Base64, inspect JWTs, clean text, and more. Fast and private in your browser."
+    keywords="developer tools, online utilities, base64, json formatter, jwt decoder, uuid generator, gitignore generator, typescript json, sha hash, hmac, markdown preview, url encoder"
 >
 
 <style>
@@ -314,24 +316,24 @@ const itemListSchema = {
   <section class="hero-section relative min-h-[85svh] flex flex-col items-center justify-center overflow-hidden py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
       <div class="text-center flex flex-col items-center justify-center">
-         <div class="hero-eyebrow"><span></span> <span data-i18n="home.eyebrow">TU ESPACIO PARA CREAR</span></div>
+         <div class="hero-eyebrow"><span></span> <span data-i18n="home.eyebrow">YOUR SPACE TO BUILD</span></div>
         <h1 class="hero-title text-6xl sm:text-8xl md:text-9xl font-black mb-6 md:mb-10 tracking-tighter leading-none">
           <span class="shimmer-text">DevcitoUtils</span>
         </h1>
         
         <p class="max-w-2xl mx-auto text-base sm:text-xl md:text-2xl text-gray-400 leading-relaxed font-medium mb-10 md:mb-16">
-           <span data-i18n="home.description">Herramientas gratuitas para desarrolladores: formateadores, conversores y generadores rápidos y privados.</span>
+           <span data-i18n="home.description">Free developer tools: fast, private formatters, converters, and generators.</span>
         </p>
 
         <div class="flex justify-center w-full sm:w-auto px-4">
           <a href="#tools" class="hero-cta group relative inline-flex items-center justify-center gap-4 px-12 py-6 font-black rounded-2xl transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto text-lg">
-             <span data-i18n="home.cta">Ver herramientas</span>
+             <span data-i18n="home.cta">Explore tools</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform group-hover:translate-y-1" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
           </a>
         </div>
-         <p class="hero-caption" data-i18n="home.caption">HECHO PARA DESARROLLADORES ✦ SIEMPRE A MANO</p>
+         <p class="hero-caption" data-i18n="home.caption">BUILT FOR DEVELOPERS ✦ ALWAYS WITHIN REACH</p>
       </div>
     </div>
 
@@ -345,39 +347,39 @@ const itemListSchema = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
         <div>
-           <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-4" data-i18n="home.catalog">Catálogo de herramientas</h2>
+           <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-4" data-i18n="home.catalog">Tool catalog</h2>
            <p class="text-gray-500 font-medium max-w-xl" data-i18n="home.catalogDescription">
-             Todo lo que necesitas en un solo lugar. Sin configuraciones, sin registros, solo utilidad pura.
+             Everything you need in one place. No setup, no account, just practical utility.
            </p>
         </div>
         <div class="flex items-center gap-4 bg-white/5 border border-white/10 px-5 py-3 rounded-2xl backdrop-blur-md">
           <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-          <span class="text-sm font-bold text-gray-300">{tools.length} Herramientas Listas</span>
+          <span class="text-sm font-bold text-gray-300">{tools.length} Tools Ready</span>
         </div>
       </div>
 
       <div class="search-panel rounded-3xl p-5 sm:p-8 mb-10">
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
           <div>
-             <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300 mb-2" data-i18n="home.searchEyebrow">Tu próxima herramienta</p>
-             <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight" data-i18n="home.searchTitle">Encontrá lo que necesitás</h3>
-             <p class="text-sm text-slate-400 mt-2" data-i18n="home.searchDescription">Buscá por nombre, función o tecnología.</p>
+             <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300 mb-2" data-i18n="home.searchEyebrow">Your next tool</p>
+             <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight" data-i18n="home.searchTitle">Find what you need</h3>
+             <p class="text-sm text-slate-400 mt-2" data-i18n="home.searchDescription">Search by name, function, or technology.</p>
           </div>
-          <p id="search-status" role="status" aria-live="polite" aria-atomic="true" class="text-sm font-medium text-slate-300">{tools.length} herramientas disponibles</p>
+          <p id="search-status" role="status" aria-live="polite" aria-atomic="true" class="text-sm font-medium text-slate-300">{tools.length} tools available</p>
         </div>
 
         <div class="search-field mt-6 flex items-center gap-3 bg-gray-950/70 border border-white/15 rounded-2xl px-4 sm:px-5 py-2 transition-shadow">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-cyan-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <label for="tool-search" class="sr-only">Buscar herramientas</label>
-           <input type="search" id="tool-search" data-i18n-placeholder="home.searchPlaceholder" placeholder="Probá con JSON, texto o códigos QR..." autocomplete="off" aria-controls="tools-grid" class="flex-1 bg-transparent text-white text-base placeholder:text-slate-500 outline-none min-w-0 py-4" />
+          <label for="tool-search" class="sr-only">Search tools</label>
+           <input type="search" id="tool-search" data-i18n-placeholder="home.searchPlaceholder" placeholder="Try JSON, text, or QR codes..." autocomplete="off" aria-controls="tools-grid" class="flex-1 bg-transparent text-white text-base placeholder:text-slate-500 outline-none min-w-0 py-4" />
           <button type="button" id="clear-search" hidden class="shrink-0 rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-             <span data-i18n="home.clear">Limpiar</span> <span class="sr-only">búsqueda</span>
+             <span data-i18n="home.clear">Clear</span> <span class="sr-only">search</span>
           </button>
         </div>
         <div id="search-suggestions" hidden class="mt-5 flex flex-wrap items-center gap-2">
-           <span class="text-xs font-medium text-slate-400 mr-1" data-i18n="home.explore">Explorá:</span>
+           <span class="text-xs font-medium text-slate-400 mr-1" data-i18n="home.explore">Explore:</span>
           {['JSON', 'Texto', 'Base64', 'QR'].map((term) => (
             <button type="button" data-search-term={term} class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{term}</button>
           ))}
@@ -390,10 +392,10 @@ const itemListSchema = {
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
-         <h3 class="text-lg font-bold text-white" data-i18n="home.noResults">No encontramos herramientas</h3>
-         <p class="mt-2 text-sm text-slate-400" data-i18n="home.noResultsDescription">Probá con otras palabras o limpiá la búsqueda para ver todo el catálogo.</p>
+         <h3 class="text-lg font-bold text-white" data-i18n="home.noResults">No tools found</h3>
+         <p class="mt-2 text-sm text-slate-400" data-i18n="home.noResultsDescription">Try other words or clear the search to see the complete catalog.</p>
         <button type="button" id="reset-search" class="mt-5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-bold text-cyan-200 hover:bg-cyan-400/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-           <span data-i18n="home.showAll">Ver todas las herramientas</span>
+           <span data-i18n="home.showAll">Show all tools</span>
         </button>
       </div>
 
@@ -415,29 +417,7 @@ const itemListSchema = {
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="py-20 border-t border-white/5 relative overflow-hidden text-center">
-    <div class="max-w-4xl mx-auto px-4 relative z-10">
-       <p class="text-gray-400 leading-relaxed mb-10 max-w-lg mx-auto">
-         <span data-i18n="footer.privacy">Diseñado para la velocidad. Construido para la privacidad.<br/>Tus datos nunca salen de tu máquina.</span>
-      </p>
-      <div class="flex items-center justify-center gap-8">
-        <a href="https://devcito.org" target="_blank" class="text-sm font-bold text-gray-500 hover:text-white transition-colors uppercase tracking-widest">Website</a>
-        <div class="w-1 h-1 rounded-full bg-gray-800"></div>
-        <a href="https://github.com/programmercito" target="_blank" class="text-sm font-bold text-gray-500 hover:text-white transition-colors uppercase tracking-widest">GitHub</a>
-      </div>
-       <p class="mt-8 text-sm text-gray-500 font-medium">
-         <span data-i18n="footer.madeBy">Hecho con ❤️ por</span> <a href="https://devcito.org" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">Devcito</a>
-      </p>
-      <p class="mt-4 text-xs font-bold text-gray-700 uppercase tracking-widest">
-         <span data-i18n="footer.rights">&copy; {new Date().getFullYear()} Devcito Utils. Todos los derechos reservados.</span>
-      </p>
-    </div>
-    
-    <!-- Decorative -->
-    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-600/5 rounded-full blur-[100px]"></div>
-    <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-cyan-600/5 rounded-full blur-[100px]"></div>
-  </footer>
+  <HomeEditorial lang="en" />
 </main>
 
 <script>

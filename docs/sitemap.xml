@@ -9,6 +9,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/"/>
   </url>
   <url>
+    <loc>https://tools.devcito.org/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/about/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/contact/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/contact/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/privacy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/privacy/"/>
+  </url>
+  <url>
     <loc>https://tools.devcito.org/tools/ai-rewriter/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -167,6 +191,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/about/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/contact/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/contact/"/>
+  </url>
+  <url>
+    <loc>https://tools.devcito.org/es/privacy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.devcito.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tools.devcito.org/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.devcito.org/privacy/"/>
   </url>
   <url>
     <loc>https://tools.devcito.org/es/tools/ai-rewriter/</loc>

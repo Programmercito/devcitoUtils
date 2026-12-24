@@ -1,0 +1,80 @@
+---
+import type { SupportedLanguage } from '../i18n/translations';
+
+interface Props {
+  lang: SupportedLanguage;
+  kind: 'about' | 'contact' | 'privacy';
+}
+
+const { lang, kind } = Astro.props;
+const es = lang === 'es';
+---
+
+<main id="main-content" class="mx-auto max-w-4xl px-4 py-28 sm:px-6 lg:px-8">
+  {kind === 'about' && (
+    <>
+      <p class="text-sm font-black uppercase tracking-[0.2em] text-cyan-300">{es ? 'Sobre el proyecto' : 'About the project'}</p>
+      <h1 class="mt-4 text-4xl font-black text-white sm:text-6xl">{es ? 'Acerca de Devcito Utils' : 'About Devcito Utils'}</h1>
+      <p class="mt-8 text-xl leading-9 text-gray-300">{es ? 'Devcito Utils es una colección de herramientas web gratuitas para tareas frecuentes de desarrollo, análisis y conversión de datos.' : 'Devcito Utils is a collection of free web tools for common development, analysis, and data-conversion tasks.'}</p>
+      <div class="trust-content mt-12">
+        <h2>{es ? 'Por qué existe' : 'Why it exists'}</h2>
+        <p>{es ? 'Las tareas pequeñas no deberían exigir una instalación, una cuenta ni un flujo largo. El proyecto reúne utilidades enfocadas en una sola operación para que una persona pueda resolverla, validar el resultado y volver a su trabajo.' : 'Small tasks should not require an installation, an account, or a long workflow. The project brings together utilities focused on one operation so a person can solve it, validate the result, and return to their work.'}</p>
+        <h2>{es ? 'Principios del producto' : 'Product principles'}</h2>
+        <ul>
+          <li>{es ? 'Velocidad: la interfaz evita pasos que no aportan al resultado.' : 'Speed: the interface avoids steps that do not contribute to the result.'}</li>
+          <li>{es ? 'Transparencia: las opciones y los límites importantes se muestran junto al resultado.' : 'Transparency: important options and limits are shown beside the result.'}</li>
+          <li>{es ? 'Privacidad: las transformaciones principales se ejecutan localmente cuando la tecnología del navegador lo permite.' : 'Privacy: core transformations run locally whenever browser technology permits.'}</li>
+          <li>{es ? 'Acceso: las páginas se publican como HTML estático, con explicaciones en inglés y español.' : 'Access: pages are published as static HTML, with explanations in English and Spanish.'}</li>
+        </ul>
+        <h2>{es ? 'Límites y responsabilidad' : 'Limits and responsibility'}</h2>
+        <p>{es ? 'Las herramientas ofrecen ayuda técnica, pero no sustituyen pruebas, revisión de seguridad ni documentación oficial. Verificá los resultados antes de usarlos en producción, especialmente en firmas, criptografía, conversiones temporales, claves y datos de clientes.' : 'The tools provide technical assistance, but they do not replace testing, security review, or official documentation. Verify results before using them in production, especially for signatures, cryptography, time conversions, keys, and customer data.'}</p>
+      </div>
+    </>
+  )}
+
+  {kind === 'contact' && (
+    <>
+      <p class="text-sm font-black uppercase tracking-[0.2em] text-cyan-300">{es ? 'Ayuda y comentarios' : 'Help and feedback'}</p>
+      <h1 class="mt-4 text-4xl font-black text-white sm:text-6xl">{es ? 'Contacto y reportes' : 'Contact and reports'}</h1>
+      <p class="mt-8 text-xl leading-9 text-gray-300">{es ? 'Podés informar un error, proponer una herramienta o hacer una consulta a través del perfil público del proyecto.' : 'You can report a bug, suggest a tool, or ask a question through the project’s public profile.'}</p>
+      <div class="trust-content mt-12">
+        <h2>{es ? 'Canal principal' : 'Primary channel'}</h2>
+        <p>{es ? 'Visitá el perfil de GitHub de Devcito para encontrar el repositorio del proyecto y abrir un issue. No publiques claves privadas, tokens, contraseñas, datos personales ni contenido de producción.' : 'Visit the Devcito GitHub profile to find the project repository and open an issue. Do not publish private keys, tokens, passwords, personal data, or production content.'}</p>
+        <p><a href="https://github.com/programmercito" target="_blank" rel="noopener noreferrer">{es ? 'Abrir el perfil de GitHub de Devcito' : 'Open the Devcito GitHub profile'}</a></p>
+        <h2>{es ? 'Qué incluir en un reporte' : 'What to include in a report'}</h2>
+        <ul>
+          <li>{es ? 'Nombre de la herramienta y URL de la página.' : 'Tool name and page URL.'}</li>
+          <li>{es ? 'Entrada de ejemplo que no contenga información sensible.' : 'A safe sample input without sensitive information.'}</li>
+          <li>{es ? 'Opciones seleccionadas, resultado esperado y resultado recibido.' : 'Selected options, expected result, and actual result.'}</li>
+          <li>{es ? 'Navegador, versión y sistema operativo si el problema depende del entorno.' : 'Browser, version, and operating system if the issue depends on the environment.'}</li>
+        </ul>
+        <h2>{es ? 'Eliminación o privacidad' : 'Removal or privacy requests'}</h2>
+        <p>{es ? 'Devcito Utils no ofrece cuentas ni almacena la mayoría de las entradas de herramientas. Si una solicitud está relacionada con analíticas, cookies o contenido publicado, describí la ruta y el tipo de dato involucrado sin enviar el dato completo.' : 'Devcito Utils does not offer accounts and does not store most tool inputs. If a request concerns analytics, cookies, or published content, describe the path and data type without sending the complete data.'}</p>
+      </div>
+    </>
+  )}
+
+  {kind === 'privacy' && (
+    <>
+      <p class="text-sm font-black uppercase tracking-[0.2em] text-cyan-300">{es ? 'Transparencia' : 'Transparency'}</p>
+      <h1 class="mt-4 text-4xl font-black text-white sm:text-6xl">{es ? 'Política de privacidad y cookies' : 'Privacy and cookie policy'}</h1>
+      <p class="mt-8 text-xl leading-9 text-gray-300">{es ? 'Esta página describe qué datos puede procesar Devcito Utils, cómo funciona el almacenamiento local y qué opciones tenés respecto de las analíticas.' : 'This page describes what data Devcito Utils may process, how local storage works, and what choices you have regarding analytics.'}</p>
+      <div class="trust-content mt-12">
+        <h2>{es ? 'Datos que escribís en las herramientas' : 'Data you enter in the tools'}</h2>
+        <p>{es ? 'La mayoría de las transformaciones se ejecutan dentro de tu navegador. Devcito Utils no recibe esas entradas mediante una API propia ni las guarda en una base de datos. El contenido puede permanecer temporalmente en memoria mientras la pestaña está abierta. Evitá usar computadoras compartidas para claves privadas, contraseñas, tokens o información confidencial.' : 'Most transformations run inside your browser. Devcito Utils does not receive these inputs through its own API or store them in a database. Content may remain temporarily in memory while the tab is open. Avoid using shared computers for private keys, passwords, tokens, or confidential information.'}</p>
+        <h2>{es ? 'Almacenamiento local' : 'Local storage'}</h2>
+        <p>{es ? 'El sitio usa almacenamiento local para recordar el tema visual y tu decisión sobre analíticas opcionales. Estos valores no contienen el texto que procesás con las herramientas. Podés eliminarlos desde la configuración de privacidad o almacenamiento del navegador.' : 'The site uses local storage to remember the visual theme and your optional analytics choice. These values do not contain the text you process with the tools. You can remove them from the browser’s privacy or storage settings.'}</p>
+        <h2>{es ? 'Analíticas opcionales' : 'Optional analytics'}</h2>
+        <p>{es ? 'Si aceptás las analíticas, el sitio carga Google Analytics para medir visitas y uso general. El servicio puede usar cookies o identificadores del navegador. Google procesa esos datos según su propia política. Si rechazás, el script no se carga.' : 'If you accept analytics, the site loads Google Analytics to measure visits and general usage. The service may use cookies or browser identifiers. Google processes that data under its own policy. If you decline, the script is not loaded.'}</p>
+        <p>{es ? 'Podés cambiar tu decisión borrando los datos del sitio en el navegador. El próximo acceso mostrará nuevamente el aviso.' : 'You can change your decision by clearing site data in the browser. The next visit will show the notice again.'}</p>
+        <h2>{es ? 'Recursos de terceros' : 'Third-party resources'}</h2>
+        <p>{es ? 'Las páginas pueden solicitar fuentes, íconos, enlaces externos o servicios del navegador. Esos proveedores reciben información técnica necesaria para entregar su recurso, como dirección IP, agente del navegador y URL solicitada, y aplican sus propias políticas.' : 'Pages may request fonts, icons, external links, or browser services. Those providers receive technical information needed to deliver the resource, such as IP address, browser agent, and requested URL, and apply their own policies.'}</p>
+        <h2>{es ? 'Publicidad futura y consentimiento' : 'Future advertising and consent'}</h2>
+        <p>{es ? 'Actualmente esta página describe las analíticas. Si se activa AdSense u otra publicidad, Devcito Utils deberá actualizar esta política e implementar las divulgaciones y mensajes de consentimiento que exijan las regiones aplicables. En particular, Google requiere una CMP certificada compatible con el IAB TCF cuando se muestran anuncios personalizados en el EEE, Reino Unido y Suiza.' : 'This page currently describes analytics. If AdSense or another advertising service is enabled, Devcito Utils will update this policy and implement the disclosures and consent messages required in applicable regions. In particular, Google requires a certified CMP compatible with the IAB TCF when personalized ads are shown in the EEA, UK, and Switzerland.'}</p>
+        <h2>{es ? 'Retención y derechos' : 'Retention and rights'}</h2>
+        <p>{es ? 'Las entradas de las herramientas no se conservan en servidores del proyecto. Los eventos de analítica pueden conservarse según la configuración y políticas del proveedor. Según tu ubicación, podés tener derechos de acceso, corrección, eliminación, objeción o restricción. Usá la página de contacto para consultar o reportar una inquietud.' : 'Tool inputs are not retained on project servers. Analytics events may be retained according to provider configuration and policy. Depending on your location, you may have rights of access, correction, deletion, objection, or restriction. Use the contact page to ask a question or report a concern.'}</p>
+        <p class="text-sm text-gray-500">{es ? 'Última actualización: 24 de diciembre de 2026.' : 'Last updated: December 24, 2026.'}</p>
+      </div>
+    </>
+  )}
+</main>

@@ -94,6 +94,8 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
   es: {
     'nav.home': 'Inicio',
     'nav.tools': 'Herramientas',
+    'nav.about': 'Acerca de',
+    'nav.contact': 'Contacto',
     'nav.external': 'Devcito',
     'language.label': 'Idioma',
     'language.switch': 'Cambiar idioma',
@@ -323,6 +325,8 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
   en: {
     'nav.home': 'Home',
     'nav.tools': 'Tools',
+    'nav.about': 'About',
+    'nav.contact': 'Contact',
     'nav.external': 'Devcito',
     'language.label': 'Language',
     'language.switch': 'Change language',

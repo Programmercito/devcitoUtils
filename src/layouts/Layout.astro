@@ -1,5 +1,6 @@
 ---
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { canonicalUrl as getCanonicalUrl } from '../utils/seo.mjs';
 import { pageTranslations } from '../i18n/translations';
 import { fullEnglishToolContent, fullEnglishToolContentBlocks } from '../i18n/tool-content-en';
@@ -27,34 +28,24 @@ const image = new URL('/social-card.png', Astro.site).href;
 const isSpanishRoute = Astro.url.pathname.startsWith('/es/tools/');
 const isToolPage = Astro.url.pathname.startsWith('/tools/') || isSpanishRoute;
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
-const locale: SupportedLanguage = lang ?? (isSpanishRoute ? 'es' : 'en');
+const locale: SupportedLanguage = lang ?? (Astro.url.pathname.startsWith('/es/') ? 'es' : 'en');
 const localizedPage = isToolPage && slug ? pageTranslations[locale][slug] : undefined;
 const initialTitle = localizedPage
   ? `${localizedPage.title} | Devcito Utils`
-  : isToolPage
-    ? title
-    : locale === 'es'
-      ? 'Herramientas para Desarrolladores Online | Devcito Utils'
-      : 'Developer Tools Online | Devcito Utils';
-const initialDescription = localizedPage?.description ?? (
-  isToolPage
-    ? description
-    : locale === 'es'
-      ? 'Herramientas gratuitas para desarrolladores: formateá JSON y SQL, generá UUID y hashes, convertí Base64 y más.'
-      : 'Free developer tools: format JSON and SQL, generate UUIDs and hashes, convert Base64, and more.'
-);
+  : title;
+const initialDescription = localizedPage?.description ?? description;
 const pageName = initialTitle.replace(/\s*\|\s*Devcito Utils$/, '');
 const englishExplanationBlocks = isToolPage && slug
   && locale === 'en'
   ? (fullEnglishToolContentBlocks[slug]
       ?? (fullEnglishToolContent[slug] ? [fullEnglishToolContent[slug]] : []))
   : [];
-const englishCanonical = isSpanishRoute
-  ? getCanonicalUrl(Astro.site, `/tools/${slug}/`)
-  : canonicalUrl;
-const spanishCanonical = isToolPage
-  ? getCanonicalUrl(Astro.site, `/es/tools/${slug}/`)
-  : getCanonicalUrl(Astro.site, '/es/');
+const englishPath = Astro.url.pathname.replace(/^\/es/, '') || '/';
+const spanishPath = Astro.url.pathname.startsWith('/es/')
+  ? Astro.url.pathname
+  : `/es${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}`;
+const englishCanonical = getCanonicalUrl(Astro.site, englishPath);
+const spanishCanonical = getCanonicalUrl(Astro.site, spanishPath);
 const seoKeywords = keywords ?? [
   pageName,
   ...(locale === 'es'
@@ -143,14 +134,27 @@ const jsonLd = JSON.stringify({
 
 <html lang={locale} data-language={locale}>
 	<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WG7WJG9NE3"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WG7WJG9NE3');
-  </script>    
+        <script is:inline>
+          window.devcitoLoadAnalytics = function () {
+            if (document.querySelector('script[data-devcito-analytics]')) return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-WG7WJG9NE3';
+            script.dataset.devcitoAnalytics = '';
+            document.head.appendChild(script);
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-WG7WJG9NE3', { anonymize_ip: true });
+          };
+          try {
+            if (localStorage.getItem('devcito-analytics-consent') === 'accepted') {
+              window.devcitoLoadAnalytics();
+            }
+          } catch (error) {
+            console.warn('Could not read analytics preference.', error);
+          }
+        </script>
         <!-- SEO Meta Tags -->
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -196,9 +200,9 @@ const jsonLd = JSON.stringify({
           </>
         ) : (
           <>
-            <link rel="alternate" href={`${homeUrl}es/`} hrefLang="es" />
-            <link rel="alternate" href={homeUrl} hrefLang="en" />
-            <link rel="alternate" href={homeUrl} hrefLang="x-default" />
+            <link rel="alternate" href={spanishCanonical} hrefLang="es" />
+            <link rel="alternate" href={englishCanonical} hrefLang="en" />
+            <link rel="alternate" href={englishCanonical} hrefLang="x-default" />
           </>
         )}
 
@@ -264,5 +268,49 @@ const jsonLd = JSON.stringify({
             ))}
           </div>
         )}
+        <Footer lang={locale} />
+        <aside id="cookie-consent" class="fixed inset-x-0 bottom-0 z-[200] hidden border-t border-white/10 bg-gray-950/95 p-4 shadow-2xl backdrop-blur-xl sm:p-5" aria-label={locale === 'es' ? 'Preferencias de cookies' : 'Cookie preferences'}>
+          <div class="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-sm leading-relaxed text-gray-300">
+              {locale === 'es'
+                ? 'Usamos cookies de análisis opcionales para entender el uso del sitio. Podés aceptar o rechazar. Leé la política de privacidad y cookies para más información.'
+                : 'We use optional analytics cookies to understand site usage. You can accept or decline them. Read our privacy and cookie policy for details.'}
+            </p>
+            <div class="flex shrink-0 flex-wrap gap-3">
+              <button id="cookie-decline" type="button" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-bold text-gray-300 hover:bg-white/5">
+                {locale === 'es' ? 'Rechazar' : 'Decline'}
+              </button>
+              <button id="cookie-accept" type="button" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500">
+                {locale === 'es' ? 'Aceptar' : 'Accept'}
+              </button>
+              <a href={locale === 'es' ? '/es/privacy/' : '/privacy/'} class="rounded-xl px-4 py-2 text-sm font-bold text-cyan-300 hover:text-cyan-200">
+                {locale === 'es' ? 'Política' : 'Policy'}
+              </a>
+            </div>
+          </div>
+        </aside>
+        <script is:inline>
+          (() => {
+            const banner = document.getElementById('cookie-consent');
+            let consent = null;
+            try {
+              consent = localStorage.getItem('devcito-analytics-consent');
+            } catch (error) {
+              console.warn('Could not read cookie preference.', error);
+            }
+            if (!consent) banner?.classList.remove('hidden');
+            const choose = (value) => {
+              try {
+                localStorage.setItem('devcito-analytics-consent', value);
+              } catch (error) {
+                console.warn('Could not save cookie preference.', error);
+              }
+              banner?.classList.add('hidden');
+              if (value === 'accepted') window.devcitoLoadAnalytics?.();
+            };
+            document.getElementById('cookie-accept')?.addEventListener('click', () => choose('accepted'));
+            document.getElementById('cookie-decline')?.addEventListener('click', () => choose('declined'));
+          })();
+        </script>
 	</body>
 </html>
